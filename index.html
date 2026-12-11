@@ -842,7 +842,7 @@ if(/[?&]intro\b/.test(location.search))s=true;if(s)d.classList.add('amm-intro','
 </div>
 <script>
 /* ĀMM intro: a 5 s rocket launch. Countdown, ignition, lift-off, and the benefits shoot out to both sides.
-   Any tap, key, wheel or the skip button jumps straight to the exit. */
+   Only the skip button, Esc or Enter end it early, so it always plays the full 5 s. */
 (function(){
   var root = document.documentElement;
   if (!root.classList.contains('amm-intro')) { var n = document.getElementById('intro'); if (n) n.remove(); return; }
@@ -920,7 +920,8 @@ if(/[?&]intro\b/.test(location.search))s=true;if(s)d.classList.add('amm-intro','
 
   function finish(){
     cancelAnimationFrame(raf);
-    removeEventListener('keydown', skip); removeEventListener('wheel', skip); removeEventListener('touchmove', skip);
+    removeEventListener('keydown', skip); removeEventListener('wheel', hold); removeEventListener('touchmove', hold);
+    if (scrollY) scrollTo(0, 0);
     root.classList.remove('amm-intro'); intro.remove();
     setTimeout(function(){ root.classList.remove('v3-hold'); }, 1300);
     window.__ammIntroDone = true; document.dispatchEvent(new Event('amm:intro-done'));
@@ -937,11 +938,11 @@ if(/[?&]intro\b/.test(location.search))s=true;if(s)d.classList.add('amm-intro','
       finish();
     };
   }
-  function skip(e){ if (e && e.type === 'keydown' && (e.key === 'Shift' || e.key === 'Control' || e.key === 'Alt' || e.key === 'Meta')) return; exit(true); }
-  intro.addEventListener('click', skip);
+  function skip(e){ if (e && e.type === 'keydown' && e.key !== 'Escape' && e.key !== 'Enter' && e.key !== ' ') return; exit(true); }
+  skipBtn.addEventListener('click', function(e){ e.stopPropagation(); skip(); });
   addEventListener('keydown', skip);
-  addEventListener('wheel', skip, {passive:true});
-  addEventListener('touchmove', skip, {passive:true});
+  function hold(e){ e.preventDefault(); }
+  addEventListener('wheel', hold, {passive:false}); addEventListener('touchmove', hold, {passive:false});
 })();
 </script>
 <a class="skip" href="#saturs" data-i18n="skip">Pāriet uz saturu</a>
