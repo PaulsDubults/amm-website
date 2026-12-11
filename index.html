@@ -683,6 +683,19 @@ if(/[?&]intro\b/.test(location.search))s=true;if(s)d.classList.add('amm-intro','
 .fw b{will-change:translate,scale}
 @media (prefers-reduced-motion:reduce){.constel,.ripple{display:none}.marq{cursor:default}.fw{cursor:default}}
 </style>
+<style id="v5">
+/* ===== v5: throwable hero windows, comet trail, button sparks ===== */
+@media (prefers-reduced-motion:no-preference){
+  .film-wrap{cursor:grab;touch-action:pan-y}
+  .film-wrap.dragging{cursor:grabbing}
+  .film-wrap.dragging .glare{opacity:1}
+  .drag-tip{position:absolute;z-index:7;left:50%;top:-14px;translate:-50% -100%;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#E4E2F6;font-size:.78rem;font-weight:650;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity 300ms ease,translate 400ms var(--ease-out)}
+  @media (hover:hover) and (pointer:fine){.film-wrap:hover .drag-tip{opacity:1;translate:-50% -110%}}
+  .film-wrap.used .drag-tip{display:none}
+}
+.trail{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.zap{position:fixed;z-index:130;left:0;top:0;width:7px;height:7px;border-radius:50%;pointer-events:none}
+</style>
 </head>
 <body>
 <div class="intro" id="intro">
@@ -1765,6 +1778,115 @@ if (fw && motionOK()) {
     if (e.pointerType !== 'mouse') { active = false; for (const l of L) { l.tx = 0; l.ty = 0; l.ts = 1; } }
     kick();
   });
+}
+}
+</script>
+<script>
+/* ===== v5 behaviour ===== */
+{
+const motionOK = () => !matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (motionOK()) {
+const isEN = () => document.documentElement.lang === 'en';
+
+/* A. grab the hero's browser stack and throw it: it follows the pointer, then springs home with a wobble */
+const wrap = document.querySelector('.film-wrap');
+if (wrap) {
+  const tip = document.createElement('span'); tip.className = 'drag-tip'; tip.setAttribute('aria-hidden', 'true');
+  tip.textContent = isEN() ? 'Grab and throw me' : 'Satveriet un metiet';
+  wrap.append(tip);
+  let x = 0, y = 0, vx = 0, vy = 0, down = false, sx = 0, sy = 0, lx = 0, ly = 0, lt = 0, raf = 0, id = null;
+  const apply = () => { wrap.style.translate = x.toFixed(1) + 'px ' + y.toFixed(1) + 'px'; wrap.style.rotate = (x * 0.045).toFixed(2) + 'deg'; };
+  const spring = () => {
+    vx += -x * 0.09; vy += -y * 0.09; vx *= 0.82; vy *= 0.82; x += vx; y += vy; apply();
+    if (Math.abs(x) + Math.abs(y) + Math.abs(vx) + Math.abs(vy) > 0.3) raf = requestAnimationFrame(spring);
+    else { x = y = 0; wrap.style.translate = ''; wrap.style.rotate = ''; raf = 0; }
+  };
+  wrap.addEventListener('pointerdown', e => {
+    if (e.button !== 0 || e.target.closest('button,a,input')) return;
+    down = true; id = e.pointerId; cancelAnimationFrame(raf); raf = 0;
+    sx = e.clientX - x; sy = e.clientY - y; lx = e.clientX; ly = e.clientY; lt = performance.now(); vx = vy = 0;
+    wrap.classList.add('dragging', 'used');
+  });
+  addEventListener('pointermove', e => {
+    if (!down || e.pointerId !== id) return;
+    const rx = e.clientX - sx, ry = e.clientY - sy;
+    /* rubber band: free near home, heavier the further it goes */
+    const band = v => Math.sign(v) * (Math.abs(v) < 80 ? Math.abs(v) : 80 + (Math.abs(v) - 80) * 0.45);
+    if (e.pointerType !== 'mouse' && Math.abs(rx) < 8 && Math.abs(ry) > 8) { down = false; wrap.classList.remove('dragging'); return; } /* let a vertical swipe scroll */
+    x = band(rx); y = band(ry) * (e.pointerType === 'mouse' ? 1 : 0.4);
+    const now = performance.now(), dt = Math.max(8, now - lt);
+    vx = (e.clientX - lx) / dt * 16; vy = (e.clientY - ly) / dt * 16; lx = e.clientX; ly = e.clientY; lt = now;
+    apply();
+  }, {passive: true});
+  const up = e => { if (!down || (e && e.pointerId !== id)) return; down = false; wrap.classList.remove('dragging'); if (!raf) raf = requestAnimationFrame(spring); };
+  addEventListener('pointerup', up); addEventListener('pointercancel', up);
+}
+
+/* B. a comet trail of brand-coloured light follows the pointer or finger across the hero */
+const hero = document.querySelector('.hero');
+if (hero && document.createElement('canvas').getContext) {
+  const cv = document.createElement('canvas'); cv.className = 'trail'; cv.setAttribute('aria-hidden', 'true');
+  hero.prepend(cv);
+  const ctx = cv.getContext('2d'); let W = 0, H = 0, dpr = 1, pts = [], raf = 0;
+  const size = () => { const r = hero.getBoundingClientRect(); dpr = Math.min(devicePixelRatio || 1, 2); W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+  size(); new ResizeObserver(size).observe(hero);
+  const COLS = ['111,160,255', '124,92,255', '183,156,255', '255,255,255'];
+  const draw = () => {
+    ctx.clearRect(0, 0, W, H);
+    const now = performance.now();
+    pts = pts.filter(p => now - p.t < p.life);
+    ctx.globalCompositeOperation = 'lighter';
+    for (const p of pts) {
+      const k = 1 - (now - p.t) / p.life;
+      p.x += p.vx; p.y += p.vy; p.vy += 0.02;
+      const r = p.r * (0.4 + k * 0.6);
+      const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, r * 3);
+      g.addColorStop(0, 'rgba(' + p.c + ',' + (0.55 * k).toFixed(3) + ')'); g.addColorStop(1, 'rgba(' + p.c + ',0)');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x, p.y, r * 3, 0, 6.2832); ctx.fill();
+    }
+    ctx.globalCompositeOperation = 'source-over';
+    raf = pts.length ? requestAnimationFrame(draw) : 0;
+  };
+  let last = null;
+  hero.addEventListener('pointermove', e => {
+    if (e.target.closest('input,.demo')) return;
+    const r = hero.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, t = performance.now();
+    const steps = last ? Math.min(6, Math.ceil(Math.hypot(x - last.x, y - last.y) / 14)) : 1;
+    for (let i = 1; i <= steps; i++) {
+      const fx = last ? last.x + (x - last.x) * i / steps : x, fy = last ? last.y + (y - last.y) * i / steps : y;
+      pts.push({x: fx, y: fy, vx: (Math.random() - .5) * .6, vy: (Math.random() - .5) * .6 - .2, r: 3 + Math.random() * 4, t, life: 500 + Math.random() * 500, c: COLS[(Math.random() * COLS.length) | 0]});
+    }
+    if (pts.length > 260) pts.splice(0, pts.length - 260);
+    last = {x, y};
+    if (!raf) raf = requestAnimationFrame(draw);
+  }, {passive: true});
+  hero.addEventListener('pointerleave', () => { last = null; });
+}
+
+/* C. every button answers a click with a small spark burst */
+const COLS2 = ['#4F8BFF', '#7C5CFF', '#A891FF', '#FFFFFF', '#C9BCFF'];
+document.addEventListener('pointerdown', e => {
+  const b = e.target.closest('.btn, .swatches button, .lang button, .opt, [role=radio]');
+  if (!b || !b.animate) return;
+  for (let i = 0; i < 12; i++) {
+    const p = document.createElement('span'); p.className = 'zap'; p.style.background = COLS2[i % COLS2.length];
+    document.body.append(p);
+    const a = Math.PI * 2 * i / 12 + Math.random() * .5, d = 26 + Math.random() * 34;
+    p.animate([{transform: `translate(${e.clientX - 3}px,${e.clientY - 3}px) scale(1)`, opacity: 1},
+               {transform: `translate(${e.clientX - 3 + Math.cos(a) * d}px,${e.clientY - 3 + Math.sin(a) * d}px) scale(.2)`, opacity: 0}],
+              {duration: 520 + Math.random() * 200, easing: 'cubic-bezier(.23,1,.32,1)'}).onfinish = () => p.remove();
+  }
+}, {passive: true});
+
+/* D. the hero proof numbers count up when the page is revealed */
+const countUp = () => document.querySelectorAll('.proof b').forEach((b, i) => {
+  const m = b.textContent.match(/^(\d+)(.*)$/); if (!m) return;
+  const end = +m[1], rest = m[2], t0 = performance.now() + 750 + i * 90, dur = 900;
+  b.textContent = '0' + rest;
+  const step = now => { const k = Math.min(1, Math.max(0, (now - t0) / dur)), e = 1 - Math.pow(1 - k, 3); b.textContent = Math.round(end * e) + rest; if (k < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+});
+if (window.__ammReveal) countUp(); else document.addEventListener('amm:intro-reveal', countUp, {once: true});
 }
 }
 </script>
