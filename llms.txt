@@ -1,0 +1,16 @@
+# ĀMM – Ātras modernas mājaslapas
+
+> One-person web service run by Pauls Jānis Dubults. Builds websites (€300–500) and runs Facebook/Instagram lead-form ad campaigns for small businesses across Latvia, mostly accounting firms and consultants. Every website starts with a free homepage prototype delivered within 1 day; the client pays only if they like it. Site language: Latvian, with an English version.
+
+## Key facts (as of December 2026)
+- Websites: €300 (1 page), €400 (up to 5 pages), €500 (up to 8 pages, 2 languages). .lv domain paid separately, registered in the client's name.
+- Facebook/Instagram ads: €100 per 2-week campaign or €115 per month; ad budget extra (usually €25–50) plus 25% tax on the budget.
+- Typical timeline: prototype within 1 day; finished site usually within a few days to 2 weeks.
+- Built so far: 5 business websites and 4 ad campaigns.
+- Example result: Bona Ratio (accounting, Tukums), 2-week campaign, €50 budget: 7 enquiries, €6.99 per enquiry, 3,261 people reached.
+- Client sites: aijagofmanegramatvediba.lv, bonaratio.lv, firmagrafa.lv, kregmi.lv, sportsteamcoaching.lv
+- Works remotely with clients across Latvia; based in Rīga, Latvia. Phone: +45 69 70 24 27.
+
+## Pages
+- [Home, services, prices, calculator, FAQ, contact](https://JUSU-DOMENS.lv/)
+- [Pricing as plain text](https://JUSU-DOMENS.lv/pricing.md)
