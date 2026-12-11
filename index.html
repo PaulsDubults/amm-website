@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Mājaslapu izstrāde no 300 € ar bezmaksas prototipu | ĀMM</title>
-<meta name="claude:search" content="A bilingual Latvian and English business website for ĀMM, a one-person service that builds small-business websites and runs Facebook lead ads. A fan of all five client websites (hover to enlarge, click to preview), an About section, a scroll-driven rocket launch scene, and a five-second branded loading intro builds the logo and flies it into the header; visitors then watch a prototype being built, see a scroll-driven marquee, compare fixed prices, use a cost calculator, swipe through client sites, read campaign results and request a free prototype. Deep indigo with a blue-violet accent.">
+<meta name="claude:search" content="A bilingual Latvian and English business website for ĀMM, a one-person service that builds small-business websites and runs Facebook lead ads. A five-second branded loading intro builds the logo and flies it into the header; visitors then watch a prototype being built, see a scroll-driven marquee, compare fixed prices, use a cost calculator, swipe through client sites, read campaign results and request a free prototype. Deep indigo with a blue-violet accent.">
 <meta name="description" content="Bezmaksas mājaslapas prototips 1 dienas laikā. Ja patīk, gatava lapa maksā 300–⁠500 €. Mājaslapas un Facebook reklāmas maziem uzņēmumiem visā Latvijā.">
 <link rel="canonical" href="https://JUSU-DOMENS.lv/">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -796,62 +796,130 @@ if(/[?&]intro\b/.test(location.search))s=true;if(s)d.classList.add('amm-intro','
 </style>
 </head>
 <body>
-<div class="intro" id="intro">
-  <div class="intro-bg" id="introBg"><div class="intro-edge"></div></div>
-  <div class="intro-stage">
-    <div class="intro-logo" id="introLogo" aria-hidden="true">
-      <svg class="il-ring" viewBox="0 0 100 100"><defs><linearGradient id="ilGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4F8BFF"/><stop offset=".55" stop-color="#7C5CFF"/><stop offset="1" stop-color="#B79CFF"/></linearGradient></defs><circle class="il-track" cx="50" cy="50" r="47"/><circle class="il-arc" cx="50" cy="50" r="47" pathLength="100" transform="rotate(-90 50 50)"/></svg>
-      <div class="il-disc"></div>
-      <div class="il-inner">
-        <svg class="il-icon" viewBox="0 0 60 40"><rect x="1.5" y="1.5" width="57" height="37" rx="5" pathLength="100"/><line x1="1.5" y1="11.5" x2="58.5" y2="11.5" pathLength="100"/><circle class="d d1" cx="8" cy="6.6" r="1.7"/><circle class="d d2" cx="13.5" cy="6.6" r="1.7"/><circle class="d d3" cx="19" cy="6.6" r="1.7"/></svg>
-        <div class="iw"><b>A<i class="mac"></i></b><b>M</b><b>M</b></div>
-        <div class="it"><span>Ātras</span> <span>modernas</span><br><span>mājaslapas</span></div>
-      </div>
+<style id="rk-intro">
+.intro .rk-sky{position:absolute;inset:0;width:100%;height:100%}
+.intro .rk-glow{position:absolute;left:50%;bottom:0;width:110vmin;height:70vmin;margin-left:-55vmin;border-radius:50%;background:radial-gradient(closest-side,rgba(255,170,80,.6),rgba(124,92,255,.28) 50%,transparent 75%);opacity:0;pointer-events:none}
+.intro .rk-pad{position:absolute;left:0;right:0;bottom:0;height:13%;background:linear-gradient(#1B1846,#0D0B25);border-top:1px solid rgba(183,156,255,.3)}
+.intro .rk{position:absolute;left:50%;bottom:12.6%;width:clamp(70px,9vw,118px);margin-left:calc(clamp(70px,9vw,118px) / -2);z-index:3;will-change:transform}
+.intro .rk svg{display:block;width:100%;height:auto;position:relative;z-index:2;filter:drop-shadow(0 0 26px rgba(124,92,255,.55))}
+.intro .rk-fl{position:absolute;left:27%;width:46%;top:84%;height:130%;transform-origin:50% 0;transform:scaleY(.15) scaleX(.6);z-index:1}
+.intro .rk-fl i{position:absolute;inset:0;border-radius:50% 50% 50% 50%/30% 30% 70% 70%;background:radial-gradient(60% 80% at 50% 20%,#fff 0%,#FFE08A 25%,#FF9A3D 50%,rgba(255,80,60,.6) 70%,transparent 80%);filter:blur(2px);animation:rkFlick 80ms steps(2) infinite alternate}
+.intro .rk-fl i+i{left:22%;right:22%;bottom:30%;background:radial-gradient(60% 80% at 50% 20%,#fff,#BFD3FF 40%,rgba(124,92,255,.6) 70%,transparent 85%);animation-duration:60ms}
+@keyframes rkFlick{to{transform:scaleY(.85) scaleX(1.07)}}
+.intro .rk-cd{position:absolute;inset:0 0 40% 0;display:grid;place-items:center;pointer-events:none;z-index:4}
+.intro .rk-cd b{grid-area:1/1;font-size:clamp(6rem,22vw,16rem);font-weight:900;letter-spacing:-.06em;line-height:1;background:linear-gradient(180deg,#fff,#B79CFF);-webkit-background-clip:text;background-clip:text;color:transparent;opacity:0}
+.intro .rk-ben{position:absolute;left:50%;top:0;z-index:5;display:inline-flex;align-items:center;gap:8px;white-space:nowrap;padding:10px 16px 10px 12px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(183,156,255,.45);box-shadow:0 10px 40px -10px rgba(124,92,255,.8),inset 0 0 20px rgba(124,92,255,.25);backdrop-filter:blur(6px);font:750 clamp(.78rem,1.6vw,1.3rem)/1.1 "Figtree",sans-serif;color:#fff;opacity:0}
+.intro .rk-ben i{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#4F8BFF,#7C5CFF);font-style:normal;font-size:12px;flex:none}
+@media (max-width:640px){.intro .rk-ben{padding:7px 11px 7px 8px;gap:6px}.intro .rk-ben i{width:18px;height:18px;font-size:10px}}
+</style>
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="intro-bg" id="introBg">
+    <canvas class="rk-sky" id="rkSky"></canvas>
+    <div class="rk-glow" id="rkGlow"></div>
+    <div class="rk-pad" id="rkPad"></div>
+    <div class="rk-cd" id="rkCd"><b>3</b><b>2</b><b>1</b></div>
+    <div class="rk" id="rk">
+      <div class="rk-fl" id="rkFl"><i></i><i></i></div>
+      <svg viewBox="0 0 120 260" aria-hidden="true">
+        <defs>
+          <linearGradient id="ikBody" x1="0" x2="1"><stop offset="0" stop-color="#C9C4F2"/><stop offset=".45" stop-color="#FFFFFF"/><stop offset="1" stop-color="#A9A3DE"/></linearGradient>
+          <linearGradient id="ikFin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4F8BFF"/><stop offset="1" stop-color="#7C5CFF"/></linearGradient>
+          <linearGradient id="ikRing" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4F8BFF"/><stop offset=".6" stop-color="#7C5CFF"/><stop offset="1" stop-color="#B79CFF"/></linearGradient>
+        </defs>
+        <path d="M30 170 L4 222 L4 236 L34 214 Z" fill="url(#ikFin)"/>
+        <path d="M90 170 L116 222 L116 236 L86 214 Z" fill="url(#ikFin)"/>
+        <path d="M60 4 C88 34 96 86 94 150 L92 214 L28 214 L26 150 C24 86 32 34 60 4 Z" fill="url(#ikBody)"/>
+        <path d="M60 4 C72 17 80 32 85 48 L35 48 C40 32 48 17 60 4 Z" fill="url(#ikFin)"/>
+        <rect x="38" y="214" width="44" height="14" rx="3" fill="#2C2960"/>
+        <path d="M56 160 L64 160 L66 236 L54 236 Z" fill="url(#ikFin)"/>
+        <circle cx="60" cy="102" r="25" fill="#17153A" stroke="url(#ikRing)" stroke-width="5"/>
+        <text x="60" y="108" text-anchor="middle" font-family="Figtree, Arial, sans-serif" font-weight="850" font-size="15" fill="#fff" letter-spacing="-.4">ĀMM</text>
+      </svg>
     </div>
-    <div class="intro-meter" aria-hidden="true">
-      <div class="im-row"><span class="im-step"><span id="imStep">Dizains</span></span><span class="im-num"><span id="imNum">0</span>%</span></div>
-      <div class="im-track"><i id="imBar"></i></div>
-    </div>
+    <div id="rkBens"></div>
   </div>
-  <button class="intro-skip" type="button" id="introSkip">Izlaist</button>
+  <button type="button" class="intro-skip" id="introSkip">Izlaist ievadu</button>
 </div>
 <script>
-/* ĀMM intro: about 5 s. The logo builds, a meter "builds the site", then the logo flies into the header
-   while the curtain lifts. Any tap, key, wheel or the skip button jumps straight to the exit. */
+/* ĀMM intro: a 3 s rocket launch. Countdown, ignition, lift-off, and the benefits shoot out to both sides.
+   Any tap, key, wheel or the skip button jumps straight to the exit. */
 (function(){
   var root = document.documentElement;
   if (!root.classList.contains('amm-intro')) { var n = document.getElementById('intro'); if (n) n.remove(); return; }
-  try { sessionStorage.setItem('amm-intro', '1'); } catch(e) {}
   var en = false; try { en = localStorage.getItem('amm-lang') === 'en'; } catch(e) {}
-  var STEPS = en ? ['Design', 'Copy', 'Mobile version', 'Google search', 'Ready'] : ['Dizains', 'Teksti', 'Telefona versija', 'Google meklēšana', 'Gatavs'];
-  var intro = document.getElementById('intro'), bar = document.getElementById('imBar'), num = document.getElementById('imNum'),
-      step = document.getElementById('imStep'), logo = document.getElementById('introLogo'), bg = document.getElementById('introBg'),
-      skipBtn = document.getElementById('introSkip');
+  var BEN = en
+    ? ['Free prototype', 'Ready in 1 day', 'From 300 €', 'Don’t like it? Pay nothing', 'Looks great on phones', 'Found on Google', 'Facebook ads that bring clients', 'You talk to the one who builds it']
+    : ['Bezmaksas prototips', 'Gatavs 1 dienā', 'No 300 €', 'Nepatīk? Nekas nav jāmaksā', 'Lieliski izskatās telefonā', 'Atrodama Google', 'Facebook reklāmas, kas atved klientus', 'Runājat ar to, kurš dara darbu'];
+  var intro = document.getElementById('intro'), bg = document.getElementById('introBg'), rk = document.getElementById('rk'),
+      fl = document.getElementById('rkFl'), glow = document.getElementById('rkGlow'), pad = document.getElementById('rkPad'),
+      cd = [].slice.call(document.querySelectorAll('#rkCd b')), holder = document.getElementById('rkBens'),
+      skipBtn = document.getElementById('introSkip'), cv = document.getElementById('rkSky'), ctx = cv.getContext('2d');
   skipBtn.textContent = en ? 'Skip intro' : 'Izlaist ievadu';
-  step.textContent = STEPS[0];
-  var T0 = performance.now(), START = 650, END = 4350, exiting = false, cur = 0, shownStep = 0;
-  /* a loading curve with small hesitations, so it reads like real work rather than a linear tween */
-  var K = [[0,0],[.16,18],[.28,31],[.36,34],[.52,58],[.6,63],[.68,71],[.8,88],[.9,95],[1,100]];
-  function curve(t){ for (var i = 1; i < K.length; i++) if (t <= K[i][0]) { var a = K[i-1], b = K[i], u = (t - a[0]) / (b[0] - a[0]); u = u * u * (3 - 2 * u); return a[1] + (b[1] - a[1]) * u; } return 100; }
-  function setStep(i){
-    if (i === shownStep) return; shownStep = i;
-    step.textContent = STEPS[i];
-    if (i === STEPS.length - 1) { step.parentNode.classList.add('ok'); step.insertAdjacentHTML('beforebegin', '<i class="chk"></i>'); }
-    if (step.animate) step.animate([{transform:'translateY(70%)', opacity:0, filter:'blur(3px)'}, {transform:'none', opacity:1, filter:'none'}], {duration:340, easing:'cubic-bezier(.23,1,.32,1)'});
+  var W = innerWidth, H = innerHeight, dpr = Math.min(2, devicePixelRatio || 1);
+  cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  var stars = [], smoke = [];
+  for (var s = 0; s < 200; s++) stars.push({ x: Math.random(), y: Math.random(), z: .2 + Math.random() * .8 });
+  /* benefit pills: alternate left and right, rows spread down the screen */
+  var narrow = W < 700, pills = [];
+  BEN.forEach(function(t, i){
+    var el = document.createElement('span'); el.className = 'rk-ben';
+    el.innerHTML = '<i>✓</i>'; el.appendChild(document.createTextNode(t));
+    holder.appendChild(el); pills.push(el);
+  });
+  var T0 = performance.now(), END = 2550, exiting = false, raf = 0, last = T0;
+  function clamp(v){ return v < 0 ? 0 : v > 1 ? 1 : v; }
+  function seg(t, a, b){ return clamp((t - a) / (b - a)); }
+  function launchPills(){
+    pills.forEach(function(el, i){
+      var left = i % 2 === 0, row = Math.floor(i / 2), w = el.offsetWidth, h = el.offsetHeight;
+      var y = H * (narrow ? .1 + row * .1 : .17 + row * .16) + (left ? 0 : H * (narrow ? .05 : .08));
+      var x = left ? (narrow ? 12 : W * .06 + (row % 2) * W * .05) : W - w - (narrow ? 12 : W * .06 + ((row + 1) % 2) * W * .05);
+      var sx = W / 2 - w / 2, sy = H * .62;
+      el.style.left = '0px';
+      el.animate([
+        { transform: 'translate(' + sx + 'px,' + sy + 'px) scale(.2) rotate(' + (left ? 30 : -30) + 'deg)', opacity: 0 },
+        { opacity: 1, offset: .25 },
+        { transform: 'translate(' + x + 'px,' + y + 'px) scale(1) rotate(' + (left ? -3 : 3) + 'deg)', opacity: 1 }
+      ], { duration: 700, delay: 950 + i * 120, easing: 'cubic-bezier(.2,1.45,.4,1)', fill: 'both' });
+    });
   }
-  function render(p){
-    cur = p; bar.style.transform = 'scaleX(' + (p / 100) + ')'; num.textContent = Math.round(p);
-    setStep(p >= 100 ? 4 : Math.min(3, Math.floor(p / 25)));
+  function frame(now){
+    if (exiting && !bg.isConnected) return;
+    var t = now - T0, dt = Math.min(50, now - last) / 16.67; last = now;
+    cd.forEach(function(d, n){ var q = seg(t, 80 + n * 260, 80 + (n + 1) * 260); d.style.opacity = Math.sin(q * Math.PI).toFixed(3); d.style.transform = 'scale(' + (1.7 - q * .9).toFixed(3) + ')'; });
+    var ign = seg(t, 600, 900), rise = seg(t, 900, 2300);
+    var fk = .85 + Math.random() * .3, thr = (.12 + ign * .88) * fk * (1 + rise * .5);
+    fl.style.transform = 'scaleY(' + thr.toFixed(3) + ') scaleX(' + (.6 + Math.min(1, thr) * .4).toFixed(3) + ')';
+    var shake = ign * (1 - seg(t, 1100, 1500)) * 6, sx = (Math.random() - .5) * shake, sy = (Math.random() - .5) * shake;
+    var ry = -Math.pow(rise, 2.2) * H * 1.3;
+    rk.style.transform = 'translate(' + sx.toFixed(1) + 'px,' + (ry + sy).toFixed(1) + 'px)';
+    glow.style.opacity = (ign * (1 - rise * .7)).toFixed(3);
+    pad.style.transform = 'translateY(' + (seg(t, 1100, 2100) * 100).toFixed(1) + '%)';
+    ctx.clearRect(0, 0, W, H); ctx.lineCap = 'round';
+    for (var i = 0; i < stars.length; i++) {
+      var st = stars[i]; st.y += (.0005 + rise * .03) * st.z * dt; if (st.y > 1.05) { st.y -= 1.1; st.x = Math.random(); }
+      ctx.strokeStyle = 'rgba(220,215,255,' + (.3 + st.z * .6) + ')'; ctx.lineWidth = st.z * 1.7;
+      ctx.beginPath(); ctx.moveTo(st.x * W, st.y * H); ctx.lineTo(st.x * W, st.y * H - (1 + rise * 80 * st.z)); ctx.stroke();
+    }
+    var r = rk.getBoundingClientRect(), nx = r.left + r.width / 2, ny = r.top + r.height * .9;
+    if (ign > 0 && ny < H + 40) for (var k = 0, m = Math.round((2 + ign * 2) * dt); k < m && smoke.length < 260; k++) {
+      var onPad = rise < .1;
+      smoke.push({ x: nx + (Math.random() - .5) * 18, y: ny, vx: (Math.random() - .5) * (onPad ? 10 : 1.5), vy: onPad ? Math.random() : 2 + Math.random() * 2, r: 7 + Math.random() * 9, a: .5, h: Math.random() });
+    }
+    for (var j = smoke.length - 1; j >= 0; j--) {
+      var p = smoke[j]; p.x += p.vx * dt; p.y += p.vy * dt; p.vx *= .985; p.r += .9 * dt; p.a -= .008 * dt;
+      if (p.a <= 0) { smoke.splice(j, 1); continue; }
+      var c = p.h < .3 ? '255,190,120' : p.h < .6 ? '200,190,255' : '230,228,245', g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r);
+      g.addColorStop(0, 'rgba(' + c + ',' + p.a + ')'); g.addColorStop(1, 'rgba(' + c + ',0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill();
+    }
+    if (!exiting && t >= END) exit(false);
+    raf = requestAnimationFrame(frame);
   }
-  function tick(now){
-    if (exiting) return;
-    var t = Math.max(0, Math.min(1, (now - T0 - START) / (END - START)));
-    render(curve(t));
-    if (t < 1) requestAnimationFrame(tick); else setTimeout(function(){ exit(false); }, 380);
-  }
-  requestAnimationFrame(tick);
+  launchPills();
+  raf = requestAnimationFrame(frame);
 
   function finish(){
+    cancelAnimationFrame(raf);
     removeEventListener('keydown', skip); removeEventListener('wheel', skip); removeEventListener('touchmove', skip);
     root.classList.remove('amm-intro'); intro.remove();
     setTimeout(function(){ root.classList.remove('v3-hold'); }, 1300);
@@ -859,22 +927,12 @@ if(/[?&]intro\b/.test(location.search))s=true;if(s)d.classList.add('amm-intro','
   }
   function exit(skipped){
     if (exiting) return; exiting = true;
-    if (cur < 100) render(100);
-    intro.classList.add('out'); intro.classList.add('done');
+    intro.classList.add('out');
     if (!bg.animate) { finish(); return; }
-    var ease = 'cubic-bezier(.76,0,.24,1)';
-    /* fly the logo onto the real one in the header */
-    var target = document.querySelector('.hdr .brand img'), lr = logo.getBoundingClientRect(), fly = null;
-    if (target) {
-      var tr = target.getBoundingClientRect(), s = tr.width / lr.width;
-      fly = logo.animate([{transform:'none'}, {transform:'translate(' + (tr.left - lr.left) + 'px,' + (tr.top - lr.top) + 'px) scale(' + s + ')'}],
-        {duration: skipped ? 650 : 900, easing: ease, fill:'forwards'});
-      logo.animate([{opacity:1}, {opacity:1, offset:.82}, {opacity:0}], {duration: skipped ? 650 : 900, fill:'forwards'});
-    }
-    var lift = bg.animate([{transform:'none'}, {transform:'translateY(calc(-100% - 100px))'}], {duration: skipped ? 700 : 950, delay: skipped ? 0 : 120, easing: ease, fill:'forwards'});
-    /* the page starts its own entrance while the curtain is still lifting */
-    setTimeout(function(){ document.dispatchEvent(new Event('amm:intro-reveal')); window.__ammReveal = true; }, skipped ? 120 : 300);
+    var lift = bg.animate([{transform:'none'}, {transform:'translateY(calc(-100% - 100px))'}], {duration: skipped ? 650 : 800, easing: 'cubic-bezier(.76,0,.24,1)', fill:'forwards'});
+    setTimeout(function(){ document.dispatchEvent(new Event('amm:intro-reveal')); window.__ammReveal = true; }, skipped ? 100 : 220);
     lift.onfinish = function(){
+      var target = document.querySelector('.hdr .brand img');
       if (target && target.animate) target.animate([{transform:'scale(.82)'}, {transform:'scale(1.06)', offset:.55}, {transform:'none'}], {duration:420, easing:'cubic-bezier(.23,1,.32,1)'});
       finish();
     };
@@ -1001,36 +1059,6 @@ if(/[?&]intro\b/.test(location.search))s=true;if(s)d.classList.add('amm-intro','
     </div>
   </div>
 </section>
-<section class="launch" id="launch" aria-hidden="true">
-  <div class="l-stage" id="lStage">
-    <canvas class="l-sky" id="lSky"></canvas>
-    <div class="l-glow" id="lGlow"></div>
-    <div class="l-count" id="lCount"><b>3</b><b>2</b><b>1</b></div>
-    <div class="l-rocket" id="lRocket">
-      <div class="l-flame" id="lFlame"><i></i><i></i></div>
-      <svg class="l-ship" viewBox="0 0 120 260">
-        <defs>
-          <linearGradient id="rkBody" x1="0" x2="1"><stop offset="0" stop-color="#C9C4F2"/><stop offset=".45" stop-color="#FFFFFF"/><stop offset="1" stop-color="#A9A3DE"/></linearGradient>
-          <linearGradient id="rkFin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4F8BFF"/><stop offset="1" stop-color="#7C5CFF"/></linearGradient>
-          <linearGradient id="rkRing" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4F8BFF"/><stop offset=".6" stop-color="#7C5CFF"/><stop offset="1" stop-color="#B79CFF"/></linearGradient>
-        </defs>
-        <path d="M30 170 L4 222 L4 236 L34 214 Z" fill="url(#rkFin)"/>
-        <path d="M90 170 L116 222 L116 236 L86 214 Z" fill="url(#rkFin)"/>
-        <path d="M60 4 C88 34 96 86 94 150 L92 214 L28 214 L26 150 C24 86 32 34 60 4 Z" fill="url(#rkBody)"/>
-        <path d="M60 4 C72 17 80 32 85 48 L35 48 C40 32 48 17 60 4 Z" fill="url(#rkFin)"/>
-        <rect x="38" y="214" width="44" height="14" rx="3" fill="#2C2960"/>
-        <path d="M56 160 L64 160 L66 236 L54 236 Z" fill="url(#rkFin)"/>
-        <circle cx="60" cy="102" r="25" fill="#17153A" stroke="url(#rkRing)" stroke-width="5"/>
-        <text x="60" y="108" text-anchor="middle" font-family="Figtree, Arial, sans-serif" font-weight="850" font-size="15" fill="#fff" letter-spacing="-.4">ĀMM</text>
-      </svg>
-    </div>
-    <div class="l-pad"></div>
-    <p class="l-title" id="lTitle"><span data-i18n="chip">Prototips gatavs 1 dienā</span></p>
-    <p class="l-sub" id="lSub" data-v6="lSub">Jūsu jaunā mājaslapa var pacelties jau rīt.</p>
-    <p class="l-hint" data-v6="lHint">Ritiniet, lai palaistu ↓</p>
-  </div>
-</section>
-
 <section class="band" aria-labelledby="h-why">
   <div class="wrap">
     <div class="head">
