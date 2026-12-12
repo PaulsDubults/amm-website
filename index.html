@@ -338,7 +338,9 @@ p{margin:0}
 .adco .win{position:relative;box-shadow:0 22px 44px -26px rgba(23,21,58,.55),0 0 0 1px var(--line)}
 .adco h3{font-size:1.15rem}
 .adco p{color:var(--muted);font-size:.98rem}
-.ad-stage{background:var(--paper);aspect-ratio:4/5}
+.ad-stage{background:var(--paper);aspect-ratio:4/5;overflow:hidden}
+.ad-stage.fit{aspect-ratio:auto;transition:height 320ms var(--ease-out)}
+@media (prefers-reduced-motion:reduce){.ad-stage.fit{transition:none}}
 .ad-slides{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;scroll-behavior:smooth;outline-offset:-3px}
 .ad-slides::-webkit-scrollbar{display:none}
 .ad-slides img{flex:0 0 100%;width:100%;height:100%;object-fit:contain;scroll-snap-align:center;scroll-snap-stop:always;display:block;user-select:none;-webkit-user-drag:none}
@@ -1576,6 +1578,16 @@ document.querySelectorAll('.adco').forEach(card => {
   const row = card.querySelector('.ad-slides');
   const slides = [...row.children];
   const n = slides.length;
+  const stage = card.querySelector('.ad-stage');
+  let cur = 0;
+  const fit = () => {
+    const img = slides[cur]; const w = +img.getAttribute('width'), h = +img.getAttribute('height');
+    if (!w || !h || !stage.clientWidth) return;
+    stage.classList.add('fit');
+    stage.style.height = Math.round(stage.clientWidth * h / w) + 'px';
+  };
+  new ResizeObserver(fit).observe(stage);
+  fit();
   const prev = card.querySelector('.ad-prev'), next = card.querySelector('.ad-next');
   const count = card.querySelector('.ad-count'), dots = card.querySelector('.ad-dots');
   if (n < 2) { card.classList.add('single'); return; }
@@ -1583,6 +1595,7 @@ document.querySelectorAll('.adco').forEach(card => {
   const dotEls = [...dots.children];
   let i = 0;
   const update = () => {
+    cur = i; fit();
     count.textContent = (i + 1) + ' / ' + n;
     dotEls.forEach((d, k) => d.classList.toggle('on', k === i));
     prev.disabled = i === 0; next.disabled = i === n - 1;
