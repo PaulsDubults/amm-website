@@ -355,6 +355,12 @@ p{margin:0}
 .res-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px}
 .case{background:var(--ink);color:var(--on-ink);border-radius:var(--r-l);padding:clamp(26px,4vw,42px);display:grid;gap:26px}
 .case p{color:var(--on-ink-muted)}
+.traffic{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0 0 8px;padding:22px 26px;border-radius:var(--r-m);background:var(--surface);box-shadow:0 0 0 1px var(--line)}
+.traffic div{display:grid;gap:4px}
+.traffic dt{order:2;color:var(--muted);font-size:.92rem;line-height:1.35}
+.traffic dd{order:1;margin:0;font-size:clamp(1.8rem,3.4vw,2.4rem);font-weight:850;letter-spacing:-.04em;line-height:1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+.traffic-note{color:var(--muted);font-size:.82rem;margin:0 0 30px}
+@media (max-width:640px){.traffic{grid-template-columns:1fr}}
 .figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0}
 .figs div{display:grid;gap:4px}
 .figs dt{order:2;color:var(--on-ink-muted);font-size:.92rem;line-height:1.35}
@@ -1193,6 +1199,12 @@ if(/[?&]intro\b/.test(location.search))s=true;if(s)d.classList.add('amm-intro','
         <button type="button" id="next" aria-label="Nākamais darbs" data-i18n-attr="aria-label:next" aria-controls="track"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
       </div>
     </div>
+    <dl class="traffic">
+      <div><dt data-i18n="tr1">apmeklējumi nedēļā visās manās lapās kopā</dt><dd class="tnum">~550</dd></div>
+      <div><dt data-i18n="tr2">apmeklējumi dienā vienai lapai vidēji</dt><dd class="tnum">~13</dd></div>
+      <div><dt data-i18n="tr3">apmeklējumi mēnesī populārākajai lapai</dt><dd class="tnum">~600</dd></div>
+    </dl>
+    <p class="traffic-note" data-i18n="trNote">Aptuveni skaitļi pēc pēdējo 30 dienu servera datiem (2026. gada novembris–decembris).</p>
     <ul class="track" id="track" tabindex="0" aria-label="Darbu saraksts" data-i18n-attr="aria-label:trackLabel">
       <li class="proj"><a href="https://www.aijagofmanegramatvediba.lv/" target="_blank" rel="noopener">
         <div class="win"><div class="glare" aria-hidden="true"></div><div class="bar"><i></i><i></i><i></i><div class="url"><span>aijagofmanegramatvediba.lv</span></div></div><div class="shot" role="img" aria-label="Aijas Gofmanes grāmatvedības mājaslapas sākumlapa" data-i18n-attr="aria-label:alt1" style="background-image:var(--img-aija)"></div></div>
@@ -1498,6 +1510,7 @@ const EN = {
   s3h:'Changes', s3p:'If you like the prototype, we adjust the details and I finish the other pages.',
   s4w:'usually a few days to 2 weeks', s4h:'The site goes live', s4p:'I connect your domain so customers can find you on Google.',
   workH:'Websites I’ve built', workLead:'Most of my clients are accountants and consultants who needed a clear site that people trust.',
+  tr1:'visits a week across all my sites', tr2:'visits a day per site on average', tr3:'visits a month on the busiest site', trNote:'Approximate figures based on server data from the last 30 days (November–December 2026).',
   prev:'Previous project', next:'Next project', trackLabel:'Projects',
   alt1:'Homepage of Aija Gofmane’s accounting website', alt2:'Homepage of SIA Bona Ratio’s accounting website', alt3:'Homepage of SIA KREGMI’s website', alt4:'Homepage of the Sports Team Coaching website',
   w1t:'accounting in Liepāja', w1p:'From the first prototype to the finished site in just over 2 weeks.',
