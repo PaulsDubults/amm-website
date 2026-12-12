@@ -331,6 +331,27 @@ p{margin:0}
   .track::-webkit-scrollbar{display:none}
   .proj{flex:0 0 86%;scroll-snap-align:start;scroll-snap-stop:always}
 }
+.adgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:38px 26px;margin:0;padding:0;list-style:none;align-items:start}
+@media (max-width:1060px){.adgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.adgrid{grid-template-columns:1fr}}
+.adco{display:grid;gap:12px;align-content:start}
+.adco .win{position:relative;box-shadow:0 22px 44px -26px rgba(23,21,58,.55),0 0 0 1px var(--line)}
+.adco h3{font-size:1.15rem}
+.adco p{color:var(--muted);font-size:.98rem}
+.ad-stage{background:var(--paper);aspect-ratio:4/5}
+.ad-slides{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;scroll-behavior:smooth;outline-offset:-3px}
+.ad-slides::-webkit-scrollbar{display:none}
+.ad-slides img{flex:0 0 100%;width:100%;height:100%;object-fit:contain;scroll-snap-align:center;scroll-snap-stop:always;display:block;user-select:none;-webkit-user-drag:none}
+.ad-ctrl{display:flex;align-items:center;gap:10px}
+.ad-ctrl button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--text);display:grid;place-items:center;cursor:pointer;touch-action:manipulation;transition:transform 120ms var(--ease-out),opacity 160ms ease}
+.ad-ctrl button:active{transform:scale(.94)}
+.ad-ctrl button:disabled{opacity:.35;cursor:default}
+.ad-dots{display:flex;gap:6px;flex:1;justify-content:center}
+.ad-dots i{width:7px;height:7px;border-radius:50%;background:var(--line);transition:background 200ms ease,width 200ms var(--ease-out)}
+.ad-dots i.on{background:var(--accent);width:20px;border-radius:4px}
+.ad-count{font-weight:700;color:var(--muted);font-size:.9rem;min-width:40px;text-align:right}
+.adco.single .ad-ctrl{visibility:hidden}
+@media (prefers-reduced-motion:reduce){.ad-slides{scroll-behavior:auto}.ad-dots i{transition:none}}
 .res-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px}
 .case{background:var(--ink);color:var(--on-ink);border-radius:var(--r-l);padding:clamp(26px,4vw,42px);display:grid;gap:26px}
 .case p{color:var(--on-ink-muted)}
@@ -1210,7 +1231,75 @@ if(/[?&]intro\b/.test(location.search))s=true;if(s)d.classList.add('amm-intro','
   </div>
 </section>
 
-<section class="band alt" id="rezultati" aria-labelledby="h-res">
+<section class="band alt" id="reklamu-darbi" aria-labelledby="h-ads">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="h-ads" data-i18n="adsWorkH">Facebook reklāmas, ko esmu izveidojis</h2>
+      <p class="lead" data-i18n="adsWorkLead">Katram klientam sagatavoju vairākas reklāmas versijas, lai redzētu, kura atnes vairāk pieteikumu. Pārslēdziet ar bultiņām.</p>
+    </div>
+    <ul class="adgrid">
+      <li class="adco" data-reveal style="--d:0ms">
+        <div class="win"><div class="bar"><i></i><i></i><i></i><div class="url"><span>bonaratio.lv · Facebook</span></div></div>
+          <div class="ad-stage">
+            <div class="ad-slides" tabindex="0" aria-label="Bona Ratio reklāmas" data-i18n-attr="aria-label:adsL1">
+              <img src="ads/bona-1.webp" width="638" height="638" loading="lazy" decoding="async" alt="Bona Ratio reklāma: profesionāli grāmatvedības pakalpojumi Tukumā" data-i18n-attr="alt:adAltB1">
+              <img src="ads/bona-2.webp" width="638" height="638" loading="lazy" decoding="async" alt="Bona Ratio reklāma ar uzņēmuma vadītājas foto" data-i18n-attr="alt:adAltB2">
+              <img src="ads/bona-3.webp" width="638" height="798" loading="lazy" decoding="async" alt="Bona Ratio reklāma: grāmatvedība, kurai var uzticēties" data-i18n-attr="alt:adAltB3">
+              <img src="ads/bona-4.webp" width="638" height="798" loading="lazy" decoding="async" alt="Bona Ratio reklāma: grāmatvedība, kas strādā Jūsu labā" data-i18n-attr="alt:adAltB4">
+            </div>
+          </div>
+        </div>
+        <div class="ad-ctrl">
+          <button type="button" class="ad-prev" aria-label="Iepriekšējā reklāma" data-i18n-attr="aria-label:adPrev"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+          <span class="ad-dots" aria-hidden="true"></span>
+          <span class="ad-count tnum" aria-live="polite">1 / 4</span>
+          <button type="button" class="ad-next" aria-label="Nākamā reklāma" data-i18n-attr="aria-label:adNext"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+        </div>
+        <h3>SIA Bona Ratio, <span data-i18n="adT1">grāmatvedība Tukumā</span></h3>
+        <p data-i18n="adP1">4 reklāmu versijas pieteikumu kampaņai: tumšās, gaišās un ar uzņēmuma vadītājas foto.</p>
+      </li>
+      <li class="adco" data-reveal style="--d:60ms">
+        <div class="win"><div class="bar"><i></i><i></i><i></i><div class="url"><span>gramatvediba111.lv · Facebook</span></div></div>
+          <div class="ad-stage">
+            <div class="ad-slides" tabindex="0" aria-label="SIA 111 reklāmas" data-i18n-attr="aria-label:adsL2">
+              <img src="ads/g111-4.webp" width="638" height="762" loading="lazy" decoding="async" alt="SIA 111 reklāma: grāmatvedība no 70 € mēnesī" data-i18n-attr="alt:adAltG1">
+              <img src="ads/g111-3.webp" width="638" height="762" loading="lazy" decoding="async" alt="SIA 111 reklāma: grāmatvedība, kurai var uzticēties" data-i18n-attr="alt:adAltG2">
+              <img src="ads/g111-2.webp" width="638" height="534" loading="lazy" decoding="async" alt="SIA 111 reklāma tumšajā versijā: profesionāli grāmatvedības pakalpojumi" data-i18n-attr="alt:adAltG3">
+              <img src="ads/g111-1.webp" width="638" height="534" loading="lazy" decoding="async" alt="SIA 111 reklāma gaišajā versijā: profesionāli grāmatvedības pakalpojumi" data-i18n-attr="alt:adAltG4">
+            </div>
+          </div>
+        </div>
+        <div class="ad-ctrl">
+          <button type="button" class="ad-prev" aria-label="Iepriekšējā reklāma" data-i18n-attr="aria-label:adPrev"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+          <span class="ad-dots" aria-hidden="true"></span>
+          <span class="ad-count tnum" aria-live="polite">1 / 4</span>
+          <button type="button" class="ad-next" aria-label="Nākamā reklāma" data-i18n-attr="aria-label:adNext"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+        </div>
+        <h3>SIA “111”, <span data-i18n="adT2">grāmatvedības pakalpojumi</span></h3>
+        <p data-i18n="adP2">4 reklāmu dizaini vienā stilā: ar cenu un bez tās, zelta un zilajās krāsās.</p>
+      </li>
+      <li class="adco" data-reveal style="--d:110ms">
+        <div class="win"><div class="bar"><i></i><i></i><i></i><div class="url"><span>Domāšana kustībā · Facebook</span></div></div>
+          <div class="ad-stage">
+            <div class="ad-slides" tabindex="0" aria-label="Domāšana kustībā reklāma" data-i18n-attr="aria-label:adsL3">
+              <img src="ads/nometne.webp" width="638" height="842" loading="lazy" decoding="async" alt="Reklāma stratēģiskās domāšanas prasmju nometnei Vecmuižā" data-i18n-attr="alt:adAltN1">
+            </div>
+          </div>
+        </div>
+        <div class="ad-ctrl">
+          <button type="button" class="ad-prev" aria-label="Iepriekšējā reklāma" data-i18n-attr="aria-label:adPrev"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+          <span class="ad-dots" aria-hidden="true"></span>
+          <span class="ad-count tnum" aria-live="polite">1 / 1</span>
+          <button type="button" class="ad-next" aria-label="Nākamā reklāma" data-i18n-attr="aria-label:adNext"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+        </div>
+        <h3>Domāšana kustībā, <span data-i18n="adT3">stratēģiskās domāšanas nometne</span></h3>
+        <p data-i18n="adP3">Plakāts 3 dienu nometnei Vecmuižā ar pieteikuma formu tieši Facebook.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" id="rezultati" aria-labelledby="h-res">
   <div class="wrap">
     <div class="head"><h2 id="h-res" data-i18n="resH">Ko saka klienti un ko rāda skaitļi</h2></div>
     <div class="res-grid">
@@ -1230,7 +1319,7 @@ if(/[?&]intro\b/.test(location.search))s=true;if(s)d.classList.add('amm-intro','
   </div>
 </section>
 
-<section class="band" id="kalkulators" aria-labelledby="h-calc">
+<section class="band alt" id="kalkulators" aria-labelledby="h-calc">
   <div class="wrap">
     <div class="head">
       <h2 id="h-calc" data-i18n="calcH">Cik maksās Jūsu mājaslapa?</h2>
@@ -1416,6 +1505,14 @@ const EN = {
   w5t:'accounting, finance and training', w5p:'A site in Latvian and Russian that asks visitors questions first and only then shows the services.', w6t:'accounting and legal support', w6p:'A site for an accounting and legal firm, with a clear overview of services and a quick way to get in touch.', alt6:'Homepage of the SIA IDK Sistēmas website', alt5:'Homepage of SIA firma GRĀFA\u2019s website', nextH:'Your business could be next', nextP:'Tell me about your business and I\u2019ll send a prototype of your homepage within 1 day. Free of charge.',
   w4t:'sports team coaching', w4p:'A site for an ICF-certified coach with more than 20 years of experience.',
   visit:'Open site', newTab:' (opens in a new tab)',
+  adsWorkH:'Facebook ads I’ve made', adsWorkLead:'For every client I make several versions of the ad to see which one brings in more enquiries. Use the arrows to switch.',
+  adsL1:'Bona Ratio ads', adsL2:'SIA 111 ads', adsL3:'Domāšana kustībā ad', adPrev:'Previous ad', adNext:'Next ad',
+  adAltB1:'Bona Ratio ad: professional accounting services in Tukums', adAltB2:'Bona Ratio ad with a photo of the company’s director', adAltB3:'Bona Ratio ad: accounting you can trust', adAltB4:'Bona Ratio ad: accounting that works for you',
+  adAltG1:'SIA 111 ad: accounting from €70 a month', adAltG2:'SIA 111 ad: accounting you can trust', adAltG3:'SIA 111 ad, dark version: professional accounting services', adAltG4:'SIA 111 ad, light version: professional accounting services',
+  adAltN1:'Ad for a strategic thinking skills camp in Vecmuiža',
+  adT1:'accounting in Tukums', adP1:'4 ad versions for a lead campaign: dark, light and one with a photo of the director.',
+  adT2:'accounting services', adP2:'4 ad designs in one style: with and without the price, in gold and blue.',
+  adT3:'strategic thinking camp', adP3:'A poster for a 3-day camp in Vecmuiža, with a sign-up form right on Facebook.',
   resH:'What clients say and what the numbers show', caseH:'Facebook ads for Bona Ratio', caseP:'I designed the ad and ran a 2-week campaign on a €50 budget.',
   f1:'enquiries', f2:'per enquiry', f3:'people saw the ad',
   qRole:'accounting in Liepāja', qTr:' Quote in Latvian: “The groundwork was done quickly, a draft that matched the vision I described. I was really surprised by how the text was put together: short, accurate and without empty abstract phrases. Simply brilliant.”',
@@ -1459,6 +1556,37 @@ const MSG = {
        mailto:'I opened your email app with a prepared message. Just press send.', subj:'Free prototype', count:(i,n)=>i+' / '+n,
        none:'No ads', camp:'2-week campaign', month:'Monthly plan', title:'Websites in Latvia from €300 with a free prototype | ĀMM' }
 };
+
+/* ---------- Ad carousels (one per company) ---------- */
+document.querySelectorAll('.adco').forEach(card => {
+  const row = card.querySelector('.ad-slides');
+  const slides = [...row.children];
+  const n = slides.length;
+  const prev = card.querySelector('.ad-prev'), next = card.querySelector('.ad-next');
+  const count = card.querySelector('.ad-count'), dots = card.querySelector('.ad-dots');
+  if (n < 2) { card.classList.add('single'); return; }
+  dots.innerHTML = slides.map(() => '<i></i>').join('');
+  const dotEls = [...dots.children];
+  let i = 0;
+  const update = () => {
+    count.textContent = (i + 1) + ' / ' + n;
+    dotEls.forEach((d, k) => d.classList.toggle('on', k === i));
+    prev.disabled = i === 0; next.disabled = i === n - 1;
+  };
+  const go = k => { i = Math.max(0, Math.min(n - 1, k)); row.scrollTo({ left: i * row.clientWidth }); update(); };
+  prev.addEventListener('click', () => go(i - 1));
+  next.addEventListener('click', () => go(i + 1));
+  row.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(i + 1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(i - 1); }
+  });
+  let t;
+  row.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(() => {
+    const k = Math.round(row.scrollLeft / Math.max(1, row.clientWidth));
+    if (k !== i) { i = Math.max(0, Math.min(n - 1, k)); update(); }
+  }, 80); }, { passive: true });
+  update();
+});
 
 /* ---------- Language switch ---------- */
 let lang = 'lv';
