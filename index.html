@@ -362,6 +362,7 @@ p{margin:0}
 .traffic dt{order:2;color:var(--muted);font-size:.92rem;line-height:1.35}
 .traffic dd{order:1;margin:0;font-size:clamp(1.8rem,3.4vw,2.4rem);font-weight:850;letter-spacing:-.04em;line-height:1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
 .traffic-note{color:var(--muted);font-size:.82rem;margin:0 0 30px}
+#rezultati .traffic{margin-top:22px}#rezultati .traffic-note{margin:0}
 @media (max-width:640px){.traffic{grid-template-columns:1fr}}
 .figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0}
 .figs div{display:grid;gap:4px}
@@ -373,6 +374,7 @@ p{margin:0}
 .quote figcaption b{display:block;color:var(--text)}
 .score{display:inline-block;margin-top:6px;padding:3px 10px;border-radius:999px;background:var(--grad);color:#fff;font-weight:800;font-size:.88rem}
 .tr-note{font-size:.85rem;color:var(--muted)}
+.quote .tr-note:not([hidden]){display:block;margin-top:8px}
 @media (max-width:860px){.res-grid{grid-template-columns:1fr}}
 @media (max-width:480px){.figs{grid-template-columns:1fr}}
 .calc{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;align-items:start}
@@ -1201,12 +1203,6 @@ if(/[?&]intro\b/.test(location.search))s=true;if(s)d.classList.add('amm-intro','
         <button type="button" id="next" aria-label="Nākamais darbs" data-i18n-attr="aria-label:next" aria-controls="track"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
       </div>
     </div>
-    <dl class="traffic">
-      <div><dt data-i18n="tr1">apmeklējumi nedēļā visās manās lapās kopā</dt><dd class="tnum">~550</dd></div>
-      <div><dt data-i18n="tr2">apmeklējumi dienā vienai lapai vidēji</dt><dd class="tnum">~13</dd></div>
-      <div><dt data-i18n="tr3">apmeklējumi mēnesī populārākajai lapai</dt><dd class="tnum">~600</dd></div>
-    </dl>
-    <p class="traffic-note" data-i18n="trNote">Aptuveni skaitļi pēc pēdējo 30 dienu servera datiem (2026. gada novembris–decembris).</p>
     <ul class="track" id="track" tabindex="0" aria-label="Darbu saraksts" data-i18n-attr="aria-label:trackLabel">
       <li class="proj"><a href="https://www.aijagofmanegramatvediba.lv/" target="_blank" rel="noopener">
         <div class="win"><div class="glare" aria-hidden="true"></div><div class="bar"><i></i><i></i><i></i><div class="url"><span>aijagofmanegramatvediba.lv</span></div></div><div class="shot" role="img" aria-label="Aijas Gofmanes grāmatvedības mājaslapas sākumlapa" data-i18n-attr="aria-label:alt1" style="background-image:var(--img-aija)"></div></div>
@@ -1330,7 +1326,21 @@ if(/[?&]intro\b/.test(location.search))s=true;if(s)d.classList.add('amm-intro','
         <blockquote lang="lv">„Ātri tika veikti pirmsdarbi – uzmetums manai izteiktai vīzijai. Mani ļoti pārsteidza, kā bija teksts salikts – īsi, korekti un bez liekiem abstraktiem tekstiem. Vienkārši kolosāli.”</blockquote>
         <figcaption><b>Aija Gofmane</b><span data-i18n="qRole">grāmatvedība Liepājā</span><br><span class="score">10/10</span><span class="tr-note" data-i18n="qTr" hidden></span></figcaption>
       </figure>
+      <figure class="quote">
+        <blockquote lang="lv">„Liels paldies Tev, Pauls Dubults, par profesionālu un operatīvu darbu mājas lapas izstrādē! Visas manas vēlmes tika uzklausītas, un rezultāts pilnībā atbilst iecerētajam. Noteikti ieteikšu kā uzticamu speciālistu!”</blockquote>
+        <figcaption><b>Egita Brūvere</b><span data-i18n="qRole2">SIA KREGMI valdes locekle, kregmi.lv</span><span class="tr-note" data-i18n="qTr2" hidden></span></figcaption>
+      </figure>
+      <figure class="quote">
+        <blockquote lang="lv">„Paulam ir svaigs skatījums. Darba uzdevumiem pieiet radoši, vienlaikus ņemot vērā klienta vēlmes un fokusējoties uz labākā iespējamā risinājuma atrašanu.”</blockquote>
+        <figcaption><b>Jānis</b><span data-i18n="qRole3">sportsteamcoaching.lv</span><span class="tr-note" data-i18n="qTr3" hidden></span></figcaption>
+      </figure>
     </div>
+    <dl class="traffic">
+      <div><dt data-i18n="tr1">apmeklējumi nedēļā visās manās lapās kopā</dt><dd class="tnum">~550</dd></div>
+      <div><dt data-i18n="tr2">apmeklējumi dienā vienai lapai vidēji</dt><dd class="tnum">~13</dd></div>
+      <div><dt data-i18n="tr3">apmeklējumi mēnesī populārākajai lapai</dt><dd class="tnum">~600</dd></div>
+    </dl>
+    <p class="traffic-note" data-i18n="trNote">Aptuveni skaitļi pēc pēdējo 30 dienu servera datiem (2026. gada novembris–decembris).</p>
   </div>
 </section>
 
@@ -1531,6 +1541,7 @@ const EN = {
   adT3:'strategic thinking camp', adP3:'A poster for a 3-day camp in Vecmuiža, with a sign-up form right on Facebook.',
   resH:'What clients say and what the numbers show', caseH:'Facebook ads for Bona Ratio', caseP:'I designed the ad and ran a 2-week campaign on a €50 budget.',
   f1:'enquiries', f2:'per enquiry', f3:'people saw the ad',
+  qRole2:'board member, SIA KREGMI, kregmi.lv', qTr2:' Quote in Latvian: “Many thanks, Pauls Dubults, for the professional and fast work on the website! All my wishes were heard, and the result fully matches what I had in mind. I will definitely recommend him as a reliable specialist!”', qRole3:'sportsteamcoaching.lv', qTr3:' Quote in Latvian: “Pauls has a fresh perspective. He approaches tasks creatively while taking the client’s wishes into account and focusing on finding the best possible solution.”',
   qRole:'accounting in Liepāja', qTr:' Quote in Latvian: “The groundwork was done quickly, a draft that matched the vision I described. I was really surprised by how the text was put together: short, accurate and without empty abstract phrases. Simply brilliant.”',
   calcH:'What will your website cost?', calcLead:'Pick a package and, if you want, an ad campaign. The total updates as you choose.',
   cSite:'Website', cS1:'1 page', cS2:'up to 5 pages', cS3:'up to 8 pages, 2 languages', cS0:'I already have a website', cS0s:'ads only',
@@ -1629,7 +1640,7 @@ function setLang(l){
   document.querySelectorAll('[data-i18n-attr]').forEach(el => el.dataset.i18nAttr.split(';').forEach(p => { const [a,k] = p.split(':'); const v = l === 'en' ? EN[k] : LV['@'+k]; if (v != null) el.setAttribute(a, v); }));
   root.lang = l;
   document.title = MSG[l].title;
-  const tr = document.querySelector('[data-i18n="qTr"]'); if (tr) tr.hidden = l !== 'en';
+  document.querySelectorAll('.quote .tr-note').forEach(tr => { tr.hidden = l !== 'en'; });
   document.querySelectorAll('button[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === l)));
   document.querySelector('.lang').dataset.lang = l;
   try { localStorage.setItem('amm-lang', l); } catch(e) {}
