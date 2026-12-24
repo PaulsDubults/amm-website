@@ -569,6 +569,66 @@ dialog::backdrop{background:rgba(16,14,41,.55);-webkit-backdrop-filter:blur(4px)
 /* success burst particles */
 .spark{position:fixed;z-index:120;width:9px;height:9px;border-radius:3px;pointer-events:none;left:0;top:0}
 @media (prefers-reduced-motion:reduce){.demo-cta:not([hidden]){animation:none}.ls-h1 .ch{animation:none}}
+/* ---------- "Kā notiek darbs": a site gets built as you scroll (GSAP ScrollTrigger). Without GSAP, on short screens and with reduced motion the plain step grid stays. ---------- */
+.bw{display:none}
+.proc-live .bw{display:block}
+.proc-live .steps::before{display:none}
+.proc-live .steps li::before{animation:none}
+.bw{--bw:#5537D6;--bw-soft:#E9E5FB;container-type:inline-size;position:relative}
+.bw-win{position:relative;border-radius:14px;overflow:hidden;background:#fff;color:#211F38;box-shadow:0 34px 60px -30px rgba(23,21,58,.55),0 0 0 1px var(--line)}
+.bw-bar{height:36px;display:flex;align-items:center;gap:7px;padding:0 14px;background:#2A2756}
+.bw-bar i{width:9px;height:9px;border-radius:50%;background:#5A568F}
+.bw-url{position:relative;display:grid;align-items:center;flex:1;max-width:260px;height:22px;margin-left:10px;padding:0 10px;border-radius:7px;background:rgba(255,255,255,.1);color:#F3F2FB;font-size:12px;line-height:1}
+.bw-url>span{grid-area:1/1;white-space:nowrap}
+.bw-page{position:relative;aspect-ratio:16/11.4}
+.bw-nav,.bw-copy,.bw-art,.bw-rows{position:absolute}
+.bw-nav{left:5%;right:5%;top:5%;height:8%;display:flex;align-items:center;gap:4%}
+.bw-name{margin-right:auto;font-weight:800;font-size:clamp(11px,2.7cqw,17px);letter-spacing:-.01em;white-space:nowrap}
+.bw-chip{font-weight:650;font-size:clamp(10px,2.2cqw,14px);line-height:1;white-space:nowrap;position:relative;z-index:3;isolation:isolate}
+.bw-chip::before{content:"";position:absolute;z-index:-1;inset:-.75em -1em;border-radius:999px;background:var(--bw-soft);opacity:var(--pill,1)}
+.bw-copy{left:5%;top:21%;width:47%;display:grid;gap:3.2cqw;justify-items:start}
+.bw-h{font-weight:800;font-size:7.4cqw;line-height:1.02;letter-spacing:-.03em;transform-origin:left bottom}
+.bw-p{font-size:clamp(10.5px,2.5cqw,15px);line-height:1.45;color:#55526F}
+.bw-btn{padding:.8em 1.25em;border-radius:999px;background:var(--bw);color:#fff;font-weight:700;font-size:clamp(10.5px,2.3cqw,14px);line-height:1}
+.bw-art{right:5%;top:18%;width:39%;height:47%;border-radius:12px;overflow:hidden;background:var(--bw-soft)}
+.bw-art svg{display:block;width:100%;height:100%}
+.bw-rows{left:5%;right:5%;bottom:6%;height:20%;display:grid;grid-template-columns:repeat(3,1fr);gap:4%}
+.bw-rows span{border-top:2px solid var(--bw);padding-top:8%}
+.bw-rows b,.bw-rows i{display:block;height:7px;border-radius:4px;background:#D9D6EA;margin-bottom:8px}
+.bw-rows b{width:55%;background:#8783A8}.bw-rows i+i{width:70%}
+.bw-wire span{position:absolute;border:1.5px dashed #B9B4DA;border-radius:8px}
+.bw-pick{position:absolute;z-index:4;left:50%;bottom:7%;display:flex;gap:10px;padding:10px 12px;margin-left:-62px;border-radius:999px;background:#fff;box-shadow:0 14px 30px -12px rgba(23,21,58,.5),0 0 0 1px #DFDDED}
+.bw-pick i{width:24px;height:24px;border-radius:50%;background:var(--c)}
+.bw-cur{position:absolute;z-index:5;left:50%;bottom:calc(7% - 4px);width:22px;height:22px;margin-left:2px}
+.proc-live .proc-grid{display:grid}
+.proc-live .steps{gap:0}
+.proc-live .steps li{gap:4px}
+@media (min-width:901px){
+  .proc-live{padding-block:0}
+  .proc-live .proc-grid{min-height:100vh;padding:92px 0 28px;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:auto auto;align-content:center;gap:28px 64px}
+  .proc-live .head{margin:0;align-self:end}
+  .proc-live .bw{grid-column:2;grid-row:1/3;align-self:center}
+  .proc-live .steps{grid-column:1;grid-template-columns:1fr;align-self:start}
+  .proc-live .steps li{grid-template-columns:36px minmax(0,1fr);column-gap:18px;padding-bottom:18px;position:relative}
+  .proc-live .steps li::before{grid-row:1/4;width:36px;height:36px;margin:0;font-size:.95rem;box-shadow:none}
+  .proc-live .steps li>*{grid-column:2}
+  .proc-live .steps li h3{padding-top:6px}
+  .proc-live .steps p{font-size:1rem;line-height:1.5}
+}
+@media (max-width:900px){
+  .proc-live{padding-block:0}
+  .proc-live .proc-grid{min-height:100svh;padding:80px 0 14px;align-content:center;gap:16px}
+  .proc-live .head{margin:0;gap:6px}
+  .proc-live .head .lead{font-size:1rem;line-height:1.45}
+  .proc-live .steps p{font-size:1rem;line-height:1.5}
+  .proc-live .steps{grid-template-columns:1fr}
+  .proc-live .steps li{grid-area:1/1;grid-template-columns:36px minmax(0,1fr);column-gap:14px}
+  .proc-live .steps li::before{grid-row:1/4;width:36px;height:36px;margin:0;box-shadow:none}
+  .proc-live .steps li>*{grid-column:2}
+  .proc-live .bw{width:100%;max-width:560px}
+  .bw-page{aspect-ratio:16/12.4}
+  .bw-rows{height:17%;bottom:5%}
+}
 </style>
 <script>/* start decoding the embedded fonts before the body arrives, so text lays out once in Figtree */document.documentElement.classList.add('js');try{['400','600','750','850'].forEach(w=>document.fonts.load(w+' 1em Figtree','Mājaslapa'))}catch(e){}</script>
 <style id="v3">
@@ -1175,11 +1235,25 @@ if(/[?&]intro\b/.test(location.search))s=true;if(s)d.classList.add('amm-intro','
   </div>
 </section>
 
-<section class="band alt" aria-labelledby="h-proc">
-  <div class="wrap">
+<section class="band alt" id="process" aria-labelledby="h-proc">
+  <div class="wrap proc-grid">
     <div class="head">
       <h2 id="h-proc" data-i18n="procH">Kā notiek darbs</h2>
       <p class="lead" data-i18n="procLead">Jūs redzat savu mājaslapu, pirms par to maksājat.</p>
+    </div>
+    <div class="bw" id="bw" aria-hidden="true">
+      <div class="bw-win">
+        <div class="bw-bar"><i></i><i></i><i></i><div class="bw-url"><span class="bw-u1" data-i18n="bwDraft">melnraksts</span><span class="bw-u2" data-i18n="filmUrl">jusu-uznemums.lv</span></div></div>
+        <div class="bw-page">
+          <div class="bw-wire"><span style="left:5%;top:21%;width:44%;height:24%"></span><span style="left:5%;top:49%;width:36%;height:10%"></span><span style="right:5%;top:18%;width:39%;height:47%"></span><span style="left:5%;right:5%;bottom:6%;height:20%"></span></div>
+          <div class="bw-nav"><span class="bw-name" data-i18n="bwName">Jūsu uzņēmums</span><span class="bw-chip" data-i18n="navServices">Pakalpojumi</span><span class="bw-chip" data-i18n="navPrices">Cenas</span><span class="bw-chip" data-i18n="bwContacts">Kontakti</span></div>
+          <div class="bw-copy"><div class="bw-h" data-i18n="bwName">Jūsu uzņēmums</div><div class="bw-p" data-i18n="lsSub">Pakalpojumi, cenas un kontakti vienuviet.</div><div class="bw-btn" data-i18n="lsBtn1">Sazināties</div></div>
+          <div class="bw-art"><svg viewBox="0 0 200 170" preserveAspectRatio="xMidYMax slice"><rect x="28" y="52" width="144" height="118" fill="#fff"/><rect x="44" y="92" width="62" height="50" rx="3" fill="#2C2960"/><path d="M44 126l18-14 14 10 16-16 14 12v24H44z" fill="var(--bw)" opacity=".55"/><rect x="120" y="92" width="36" height="78" rx="3" fill="var(--bw)"/><circle cx="149" cy="133" r="2.6" fill="#fff"/><path d="M20 52h160l8 28H12z" fill="var(--bw)"/><path d="M52 52h32l-2 28H46zM116 52h32l6 28h-36z" fill="#fff" opacity=".85"/><rect x="0" y="166" width="200" height="4" fill="#2C2960"/></svg></div>
+          <div class="bw-rows"><span><b></b><i></i><i></i></span><span><b></b><i></i><i></i></span><span><b></b><i></i><i></i></span></div>
+          <div class="bw-pick"><i style="--c:#5537D6"></i><i style="--c:#13795B"></i><i style="--c:#B4452F"></i></div>
+          <svg class="bw-cur" viewBox="0 0 24 24"><path d="M4 2l15 12-7 1-4 7z" fill="#17153A" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
     </div>
     <ol class="steps">
       <li><h3 data-i18n="s1h">Īsa saruna</h3><p data-i18n="s1p">Pastāstiet par savu uzņēmumu, klientiem un to, kas lapā noteikti jāredz.</p></li>
@@ -1516,6 +1590,7 @@ const EN = {
   plansNote:'Every package starts with a free prototype. You pay for the .lv domain separately, and it is registered in your name.',
   adsH:'Ads', adsP:'The ad budget is extra, usually €25–⁠50, plus 25% tax on the budget. Example: €100 + €50 budget = €162.50.', adsL:'Work it out in the calculator',
   ads1:'2-week campaign', ads2:'a month, monthly plan',
+  bwDraft:'draft', bwName:'Your business', bwContacts:'Contacts',
   procH:'How it works', procLead:'You see your website before you pay for it.',
   s1h:'Short conversation', s1p:'Tell me about your business, your customers and what the site must show.',
   s2w:'within 1 day', s2h:'Free prototype', s2p:'I build a draft of your homepage with your text and colours.',
@@ -2237,6 +2312,72 @@ if (window.__ammReveal) countUp(); else document.addEventListener('amm:intro-rev
     <div class="peek-foot"><h3 id="peekT"></h3><a class="btn btn-primary" id="peekGo" href="#" target="_blank" rel="noopener"><span id="peekGoT">Atvērt mājaslapu</span> <span aria-hidden="true">↗</span></a></div>
   </div>
 </dialog>
+<script src="vendor/gsap/gsap.min.js"></script>
+<script src="vendor/gsap/ScrollTrigger.min.js"></script>
+<script>
+/* "Kā notiek darbs": one scrubbed timeline, one unit per step */
+(function(){
+  if (!window.gsap || !window.ScrollTrigger) return;
+  gsap.registerPlugin(ScrollTrigger);
+  const sec = document.getElementById('process'), page = sec.querySelector('.bw-page');
+  const q = gsap.utils.selector(sec);
+  const mm = gsap.matchMedia();
+  mm.add({
+    wide: '(min-width:901px) and (min-height:640px) and (prefers-reduced-motion:no-preference)',
+    phone: '(max-width:900px) and (min-device-height:740px) and (orientation:portrait) and (prefers-reduced-motion:no-preference)'
+  }, ctx => {
+    const phone = ctx.conditions.phone;
+    sec.classList.add('proc-live');
+    const li = q('.steps > li'), chips = q('.bw-chip');
+    // where a chip starts: stacked in the middle of the empty page, before it flies up into the menu
+    const from = (el, axis, n) => {
+      const nav = el.parentElement;
+      return axis === 'x' ? page.clientWidth / 2 - (nav.offsetLeft + el.offsetLeft + el.offsetWidth / 2)
+                          : page.clientHeight * (.32 + n * .17) - (nav.offsetTop + el.offsetTop + el.offsetHeight / 2);
+    };
+    const tl = gsap.timeline({
+      defaults: { ease: 'power2.out', duration: .4 },
+      scrollTrigger: { trigger: sec, start: 'top top', end: () => '+=' + innerHeight * (phone ? 2 : 2.4), pin: true, scrub: .5, invalidateOnRefresh: true }
+    });
+    // which step is being told
+    li.forEach((el, n) => {
+      if (phone) {
+        if (n) tl.fromTo(el, { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: .15 }, n);
+        if (n < 3) tl.to(el, { autoAlpha: 0, y: -14, duration: .12, ease: 'power2.in' }, n + .86);
+      } else if (n) tl.fromTo(el, { opacity: .38 }, { opacity: 1, duration: .2 }, n - .05);
+    });
+    // 1 the talk: what the page must have
+    chips.forEach((el, n) => tl.fromTo(el,
+      { x: () => from(el, 'x', n), y: () => from(el, 'y', n), scale: 1.5, opacity: n ? 0 : 1 },
+      { opacity: 1, duration: .2 }, n * .22));
+    // 2 the prototype: the same words become the menu, the page fills in around them
+    tl.from(q('.bw-wire span'), { opacity: 0, scale: .94, stagger: .06, duration: .25 }, .62)
+      .to(chips, { x: 0, y: 0, scale: 1, duration: .5, ease: 'power3.inOut', stagger: .05 }, 1)
+      .fromTo(chips, { '--pill': 1 }, { '--pill': 0, duration: .3, stagger: .05, immediateRender: false }, 1.1)
+      .from(q('.bw-name'), { opacity: 0, duration: .2 }, 1.3)
+      .from(q('.bw-h, .bw-p, .bw-btn'), { opacity: 0, y: 18, stagger: .08, duration: .3 }, 1.3)
+      .fromTo(q('.bw-art'), { clipPath: 'inset(100% 0% 0% 0% round 12px)' }, { clipPath: 'inset(0% 0% 0% 0% round 12px)', duration: .4 }, 1.35)
+      .from(q('.bw-rows span'), { opacity: 0, y: 14, stagger: .06, duration: .25 }, 1.5)
+      .to(q('.bw-wire'), { opacity: 0, duration: .25 }, 1.55)
+    // 3 the edits: another colour, a bigger name
+      .from(q('.bw-pick'), { opacity: 0, y: 20, duration: .2 }, 2.05)
+      .from(q('.bw-cur'), { opacity: 0, x: 90, y: 50, duration: .3 }, 2.1)
+      .to(q('.bw-cur'), { scale: .8, duration: .06, yoyo: true, repeat: 1 }, 2.42)
+      .to(q('.bw'), { '--bw': '#13795B', '--bw-soft': '#DDF0E8', duration: .2 }, 2.48)
+      .to(q('.bw-h'), { scale: 1.12, duration: .25 }, 2.6)
+      .to(q('.bw-pick, .bw-cur'), { opacity: 0, duration: .15 }, 2.85)
+    // 4 live on its own address
+      .to(q('.bw-u1'), { opacity: 0, y: -8, duration: .15 }, 3.05)
+      .from(q('.bw-u2'), { opacity: 0, y: 8, duration: .2 }, 3.15)
+      .fromTo(q('.bw-url'), { backgroundColor: 'rgba(255,255,255,.1)' }, { backgroundColor: 'rgba(19,121,91,1)', duration: .2 }, 3.15)
+      .to({}, { duration: .4 }, 3.5);
+    return () => sec.classList.remove('proc-live');
+  });
+  // LV/EN changes the word widths, so the chip positions are measured again
+  new MutationObserver(() => ScrollTrigger.refresh()).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  if (document.fonts) document.fonts.ready.then(() => ScrollTrigger.refresh());
+})();
+</script>
 <script id="v6js">
 (() => {
   const root = document.documentElement;
@@ -2407,7 +2548,7 @@ if (window.__ammReveal) countUp(); else document.addEventListener('amm:intro-rev
 
   /* ---------- 3D card entrances ---------- */
   const groups = [...document.querySelectorAll('.svc-grid, .plans, .steps, .faq, .reasons, .proj-list, .why-grid')];
-  const cardSel = '.svc, .plan, .steps > li';
+  const cardSel = document.querySelector('.proc-live') ? '.svc, .plan' : '.svc, .plan, .steps > li';
   document.querySelectorAll(cardSel).forEach(el => { el.removeAttribute('data-reveal'); el.classList.add('in'); el.style.opacity = '0'; });
   const cardIO = new IntersectionObserver(es => {
     const vis = es.filter(e => e.isIntersecting).map(e => e.target);
