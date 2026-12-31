@@ -1457,7 +1457,7 @@ if(/[?&]intro\b/.test(location.search))s=true;if(s)d.classList.add('amm-intro','
     <h3 data-i18n="pv3h">Kāpēc</h3>
     <p data-i18n="pv3">Lai Jums atbildētu un sagatavotu piedāvājumu vai prototipu. Datus nepārdodu un nenododu citiem reklāmas nolūkos.</p>
     <h3 data-i18n="pv4h">Kur dati tiek glabāti</h3>
-    <p data-i18n="pv4">Formas ziņas tiek nosūtītas caur FormSubmit un nonāk manā e-pastā. Tās glabāju, kamēr tās vajadzīgas sadarbībai, un dzēšu pēc Jūsu lūguma.</p>
+    <p data-i18n="pv4">Formas ziņu nosūtāt no sava e-pasta vai WhatsApp, un tā nonāk pie manis. Tās glabāju, kamēr tās vajadzīgas sadarbībai, un dzēšu pēc Jūsu lūguma.</p>
     <h3 data-i18n="pv5h">Sīkdatnes</h3>
     <p data-i18n="pv5">Google Analytics 4 un Meta Pixel ielādējas tikai tad, ja to atļaujat. Tie palīdz saprast, cik cilvēku apmeklē lapu un vai reklāmas strādā. Izvēli var mainīt jebkurā brīdī, nospiežot „Sīkdatņu iestatījumi” lapas apakšā.</p>
     <h3 data-i18n="pv6h">Jūsu tiesības</h3>
@@ -1482,7 +1482,7 @@ if(/[?&]intro\b/.test(location.search))s=true;if(s)d.classList.add('amm-intro','
 /* ---------- Settings: replace the placeholders, nothing else needs editing ---------- */
 const CONFIG = {
   email: 'pjdubults@gmail.com',       // your real address
-  formEndpoint: 'https://formsubmit.co/ajax/pjdubults@gmail.com', // FormSubmit: the first message sends an "Activate Form" email to this inbox; click it once
+  formEndpoint: '',                       // address of a form service that takes JSON; empty = open the visitor's e-mail app
   ga4Id: 'G-XXXXXXXXXX',                  // GA4 measurement ID
   metaPixelId: 'PIXEL_ID'                 // Meta Pixel ID (numbers only)
 };
@@ -1570,7 +1570,7 @@ const EN = {
   pv1:'This site is run by Pauls Jānis Dubults (ĀMM – Fast modern websites). Questions about your data: pjdubults@gmail.com.',
   pv2h:'What data I collect', pv2:'If you fill in a form: your name, email or phone, company name and your message. The calculator form also includes the estimate you chose.',
   pv3h:'Why', pv3:'To reply to you and prepare an offer or prototype. I don’t sell your data or pass it to others for advertising.',
-  pv4h:'Where it is stored', pv4:'Form messages are sent through FormSubmit and arrive in my email. I keep them for as long as they are needed for our work together and delete them when you ask.',
+  pv4h:'Where it is stored', pv4:'You send form messages from your own email or WhatsApp, and they come to me. I keep them for as long as they are needed for our work together and delete them when you ask.',
   pv5h:'Cookies', pv5:'Google Analytics 4 and Meta Pixel only load if you allow them. They show how many people visit the site and whether the ads work. You can change your choice any time with “Cookie settings” at the bottom of the page.',
   pv6h:'Your rights', pv6:'You can ask to see, correct or delete your data by writing to the email above. You also have the right to complain to the Latvian Data State Inspectorate.',
   consentP:'This site can use Google Analytics and Meta Pixel cookies to see what works on the page and to measure ads. They only load with your permission.',
@@ -1887,7 +1887,7 @@ if (location.hash === '#privacy') { const d = document.getElementById('privacy')
 document.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => { const d = document.getElementById(b.dataset.open); if (d && d.showModal) d.showModal(); }));
 document.querySelectorAll('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d) d.close(); }));
 
-/* ---------- Forms: inline validation, FormSubmit, mailto fallback, lead tracking on confirmed success ---------- */
+/* ---------- Forms: inline validation, form service or e-mail app, lead tracking on confirmed success ---------- */
 const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/, phoneRe = /^\+?[\d\s()-]{7,}$/;
 document.querySelectorAll('.lead-form').forEach(form => {
   const msg = form.querySelector('.msg'), btn = form.querySelector('[type=submit]');
@@ -1911,8 +1911,10 @@ document.querySelectorAll('.lead-form').forEach(form => {
     const data = new FormData(form); data.append('form', kind); data.append('language', lang); data.delete('_gotcha');
     Object.entries(SRC).forEach(([k,v]) => data.append(k, v));
     const fields = Object.fromEntries(data.entries());
-    Object.assign(fields, { _subject: MSG[lang].subj + ' – ' + (fields.name || ''), _template: 'table', _captcha: 'false' });
-    if (fields.contact && emailRe.test(fields.contact)) fields._replyto = fields.contact;
+    fields.subject = MSG[lang].subj + ' – ' + (fields.name || '');
+    if (fields.contact && emailRe.test(fields.contact)) fields.replyto = fields.contact;
+    const byMail = () => { location.href = 'mailto:' + CONFIG.email + '?subject=' + encodeURIComponent(MSG[lang].subj) + '&body=' + encodeURIComponent([...data.entries()].map(([k,v]) => k + ': ' + v).join('\n')); };
+    if (!CONFIG.formEndpoint) { byMail(); msg.className = 'msg ok'; msg.textContent = MSG[lang].mailto; return; }
     btn.setAttribute('aria-busy', 'true'); const label = btn.textContent; btn.textContent = MSG[lang].sending; msg.textContent = '';
     try {
       const r = await fetch(CONFIG.formEndpoint, { method: 'POST', body: JSON.stringify(fields), headers: { 'Content-Type': 'application/json', Accept: 'application/json' } });
@@ -1920,10 +1922,9 @@ document.querySelectorAll('.lead-form').forEach(form => {
       if (!r.ok || String(j.success) !== 'true') throw new Error(r.status);
       msg.className = 'msg ok'; msg.textContent = MSG[lang].ok; form.reset(); burst(btn); try { navigator.vibrate && navigator.vibrate(12); } catch(e) {} if (kind === 'calculator') calc();
       track('generate_lead', { form_name: kind, value: value || 0, currency: 'EUR' }, 'Lead');
-    } catch(err) { // form service failed or is not activated yet: hand the message to the visitor's e-mail app
+    } catch(err) { // form service failed: hand the message to the visitor's e-mail app
       msg.className = 'msg bad'; msg.textContent = MSG[lang].fail;
-      const body = [...data.entries()].map(([k,v]) => k + ': ' + v).join('\n');
-      location.href = 'mailto:' + CONFIG.email + '?subject=' + encodeURIComponent(MSG[lang].subj) + '&body=' + encodeURIComponent(body);
+      byMail();
     }
     finally { btn.removeAttribute('aria-busy'); btn.textContent = label; }
   });
