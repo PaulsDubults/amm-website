@@ -1,0 +1,10 @@
+{
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "amm-website-five.vercel.app" }],
+      "destination": "https://ammajaslapas.lv/:path*",
+      "permanent": true
+    }
+  ]
+}

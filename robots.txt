@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://amm-website-five.vercel.app/sitemap.xml
+Sitemap: https://ammajaslapas.lv/sitemap.xml
