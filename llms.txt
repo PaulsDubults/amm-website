@@ -14,8 +14,3 @@
 ## Pages
 - [Home, services, prices, calculator, FAQ, contact](https://amm-website-five.vercel.app/)
 - [Pricing as plain text](https://amm-website-five.vercel.app/pricing.md)
-- [Cik maksā mājaslapa](https://amm-website-five.vercel.app/cik-maksa-majaslapa): Vienas lapas mājaslapa Latvijā parasti maksā ap 375 €, uzņēmuma lapa ap 900 €. Cenu tabula, papildu izmaksas un kas jānoskaidro pirms pasūtīšanas.
-- [Facebook reklāmas cena](https://amm-website-five.vercel.app/facebook-reklamas-cena): Cik maksā Facebook un Instagram reklāma mazam uzņēmumam: budžets, vadība, nodoklis un reāls piemērs ar 7 klientu pieteikumiem no 50 € budžeta.
-- [Mājaslapa grāmatvedim](https://amm-website-five.vercel.app/majaslapa-gramatvedim): Ko rakstīt grāmatvedības uzņēmuma mājaslapā, 5 reāli piemēri no Latvijas un cik tas maksā. Bezmaksas prototips 1 dienas laikā.
-- [Kā izveidot mājaslapu pašam](https://amm-website-five.vercel.app/ka-izveidot-majaslapu-pasam): Kā pašam izveidot mājaslapu soli pa solim, cik tas maksā, ko dod bezmaksas mājaslapa un kad izdevīgāk to pasūtīt.
-- [Mājaslapas uzturēšanas izmaksas](https://amm-website-five.vercel.app/majaslapas-uzturesanas-izmaksas): Domēns, hostings, SSL un labojumi: cik mājaslapas uzturēšana maksā gadā, par ko nav jāpārmaksā un kas jāpārbauda pašam.
