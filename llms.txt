@@ -6,11 +6,16 @@
 - Websites: €300 (1 page), €400 (up to 5 pages), €500 (up to 8 pages, 2 languages). .lv domain paid separately, registered in the client's name.
 - Facebook/Instagram ads: €100 per 2-week campaign or €115 per month; ad budget extra (usually €25–50) plus 25% tax on the budget.
 - Typical timeline: prototype within 1 day; finished site usually within a few days to 2 weeks.
-- Built so far: 5 business websites and 4 ad campaigns.
+- Built so far: 6 business websites and 4 ad campaigns.
 - Example result: Bona Ratio (accounting, Tukums), 2-week campaign, €50 budget: 7 enquiries, €6.99 per enquiry, 3,261 people reached.
 - Client sites: aijagofmanegramatvediba.lv, bonaratio.lv, firmagrafa.lv, idksistemas.lv, kregmi.lv, sportsteamcoaching.lv
 - Works remotely with clients across Latvia; based in Rīga, Latvia. Phone: +45 69 70 24 27.
 
 ## Pages
-- [Home, services, prices, calculator, FAQ, contact](https://JUSU-DOMENS.lv/)
-- [Pricing as plain text](https://JUSU-DOMENS.lv/pricing.md)
+- [Home, services, prices, calculator, FAQ, contact](https://amm-website-five.vercel.app/)
+- [Pricing as plain text](https://amm-website-five.vercel.app/pricing.md)
+- [Cik maksā mājaslapa](https://amm-website-five.vercel.app/cik-maksa-majaslapa): Vienas lapas mājaslapa Latvijā parasti maksā ap 375 €, uzņēmuma lapa ap 900 €. Cenu tabula, papildu izmaksas un kas jānoskaidro pirms pasūtīšanas.
+- [Facebook reklāmas cena](https://amm-website-five.vercel.app/facebook-reklamas-cena): Cik maksā Facebook un Instagram reklāma mazam uzņēmumam: budžets, vadība, nodoklis un reāls piemērs ar 7 klientu pieteikumiem no 50 € budžeta.
+- [Mājaslapa grāmatvedim](https://amm-website-five.vercel.app/majaslapa-gramatvedim): Ko rakstīt grāmatvedības uzņēmuma mājaslapā, 5 reāli piemēri no Latvijas un cik tas maksā. Bezmaksas prototips 1 dienas laikā.
+- [Kā izveidot mājaslapu pašam](https://amm-website-five.vercel.app/ka-izveidot-majaslapu-pasam): Kā pašam izveidot mājaslapu soli pa solim, cik tas maksā, ko dod bezmaksas mājaslapa un kad izdevīgāk to pasūtīt.
+- [Mājaslapas uzturēšanas izmaksas](https://amm-website-five.vercel.app/majaslapas-uzturesanas-izmaksas): Domēns, hostings, SSL un labojumi: cik mājaslapas uzturēšana maksā gadā, par ko nav jāpārmaksā un kas jāpārbauda pašam.
