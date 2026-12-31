@@ -332,7 +332,7 @@ p{margin:0}
   .track::-webkit-scrollbar{display:none}
   .proj{flex:0 0 86%;scroll-snap-align:start;scroll-snap-stop:always}
 }
-.adgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:38px 26px;margin:0;padding:0;list-style:none;align-items:start}
+.adgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:38px 22px;margin:0;padding:0;list-style:none;align-items:start}
 @media (max-width:1060px){.adgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){.adgrid{grid-template-columns:1fr}}
 .adco{display:grid;gap:12px;align-content:start}
@@ -354,6 +354,9 @@ p{margin:0}
 .ad-dots i.on{background:var(--accent);width:20px;border-radius:4px}
 .ad-count{font-weight:700;color:var(--muted);font-size:.9rem;min-width:40px;text-align:right}
 .adco.single .ad-ctrl{visibility:hidden}
+.adco.video .ad-ctrl{visibility:visible;justify-content:center}
+.ad-stage video{display:block;width:100%;height:100%;object-fit:contain}
+.ad-ctrl .ad-play .i-play,.ad-ctrl .ad-play.on .i-pause{display:block}.ad-ctrl .ad-play .i-pause,.ad-ctrl .ad-play.on .i-play{display:none}
 @media (prefers-reduced-motion:reduce){.ad-slides{scroll-behavior:auto}.ad-dots i{transition:none}}
 .res-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px}
 .case{background:var(--ink);color:var(--on-ink);border-radius:var(--r-l);padding:clamp(26px,4vw,42px);display:grid;gap:26px}
@@ -1251,6 +1254,18 @@ if(/[?&]intro\b/.test(location.search))s=true;if(s)d.classList.add('amm-intro','
       <p class="lead" data-i18n="adsWorkLead">Katram klientam sagatavoju vairākas reklāmas versijas, lai redzētu, kura atnes vairāk pieteikumu. Pārslēdziet ar bultiņām.</p>
     </div>
     <ul class="adgrid">
+      <li class="adco single video" data-reveal style="--d:0ms">
+        <div class="win"><div class="bar"><i></i><i></i><i></i><div class="url"><span>Aija Gofmane · Facebook</span></div></div>
+          <div class="ad-stage">
+            <video src="ads/aija-video.mp4" poster="ads/aija-video.webp" width="720" height="900" muted loop playsinline preload="none" aria-label="Aijas Gofmanes video reklāma: čeki un rēķini ielido datorā un iznāk sakārtoti" data-i18n-attr="aria-label:adAltV"></video>
+          </div>
+        </div>
+        <div class="ad-ctrl">
+          <button type="button" class="ad-play" aria-label="Atskaņot vai apturēt video" data-i18n-attr="aria-label:adPlay"><svg class="i-play" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><svg class="i-pause" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+        </div>
+        <h3>Aija Gofmane, <span data-i18n="adT0">grāmatvedība Liepājā</span></h3>
+        <p data-i18n="adP0">15 sekunžu video reklāma: čeki un rēķini ielido datorā un iznāk sakārtoti.</p>
+      </li>
       <li class="adco" data-reveal style="--d:0ms">
         <div class="win"><div class="bar"><i></i><i></i><i></i><div class="url"><span>bonaratio.lv · Facebook</span></div></div>
           <div class="ad-stage">
@@ -1406,7 +1421,6 @@ if(/[?&]intro\b/.test(location.search))s=true;if(s)d.classList.add('amm-intro','
       <details><summary data-i18n="q5">Cik maksā Facebook reklāmas kampaņa?</summary><p data-i18n="a5">2 nedēļu kampaņa maksā 100 €: dizaini, iestatīšana, vadīšana un pieteikumu savākšana. Reklāmas budžets ir papildus, parasti 25–⁠50 €, plus 25% nodoklis no budžeta. Ikmēneša plāns maksā 115 € mēnesī plus budžets.</p></details>
       <details><summary data-i18n="q6">Vai strādājat ar uzņēmumiem ārpus Rīgas?</summary><p data-i18n="a6">Jā. Strādāju attālināti ar uzņēmumiem visā Latvijā, piemēram, Tukumā un Liepājā.</p></details>
     </div>
-    <div id="noderigi" style="margin-top:56px"><h3 data-i18n="gH">Pirms pasūtāt mājaslapu</h3><ul style="list-style:none;padding:0;margin:14px 0 0;display:flex;flex-wrap:wrap;gap:12px 28px"><li><a class="link" href="/cik-maksa-majaslapa" data-i18n="g1">Cik maksā mājaslapa</a></li><li><a class="link" href="/facebook-reklamas-cena" data-i18n="g2">Facebook reklāmas cena</a></li><li><a class="link" href="/majaslapa-gramatvedim" data-i18n="g3">Mājaslapa grāmatvedim</a></li><li><a class="link" href="/ka-izveidot-majaslapu-pasam" data-i18n="g4">Kā izveidot mājaslapu pašam</a></li><li><a class="link" href="/majaslapas-uzturesanas-izmaksas" data-i18n="g5">Mājaslapas uzturēšanas izmaksas</a></li></ul></div>
   </div>
 </section>
 
@@ -1457,7 +1471,7 @@ if(/[?&]intro\b/.test(location.search))s=true;if(s)d.classList.add('amm-intro','
     <h3 data-i18n="pv3h">Kāpēc</h3>
     <p data-i18n="pv3">Lai Jums atbildētu un sagatavotu piedāvājumu vai prototipu. Datus nepārdodu un nenododu citiem reklāmas nolūkos.</p>
     <h3 data-i18n="pv4h">Kur dati tiek glabāti</h3>
-    <p data-i18n="pv4">Formas ziņu nosūtāt no sava e-pasta vai WhatsApp, un tā nonāk pie manis. Tās glabāju, kamēr tās vajadzīgas sadarbībai, un dzēšu pēc Jūsu lūguma.</p>
+    <p data-i18n="pv4">Formas ziņu nosūtāt no sava e-pasta, un tā nonāk manā e-pastā. Tās glabāju, kamēr tās vajadzīgas sadarbībai, un dzēšu pēc Jūsu lūguma.</p>
     <h3 data-i18n="pv5h">Sīkdatnes</h3>
     <p data-i18n="pv5">Google Analytics 4 un Meta Pixel ielādējas tikai tad, ja to atļaujat. Tie palīdz saprast, cik cilvēku apmeklē lapu un vai reklāmas strādā. Izvēli var mainīt jebkurā brīdī, nospiežot „Sīkdatņu iestatījumi” lapas apakšā.</p>
     <h3 data-i18n="pv6h">Jūsu tiesības</h3>
@@ -1494,7 +1508,6 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 
 /* ---------- English dictionary (Latvian lives in the HTML) ---------- */
 const EN = {
-  gH:'Before you order a website', g1:'What a website costs (in Latvian)', g2:'What Facebook ads cost (in Latvian)', g3:'Websites for accountants (in Latvian)', g4:'How to build a website yourself (in Latvian)', g5:'Website running costs (in Latvian)',
   skip:'Skip to content', navLabel:'Main navigation', homeLabel:'ĀMM – back to top', brandSub:'Fast modern websites', menu:'Menu',
   navServices:'Services', navWork:'Work', navPrices:'Prices', navCalc:'Calculator', navAbout:'About', navFaq:'FAQ', ctaShort:'Free prototype',
   eyebrow:'Websites and Facebook ads for small businesses in Latvia',
@@ -1535,6 +1548,7 @@ const EN = {
   w4t:'sports team coaching', w4p:'A site for an ICF-certified coach with more than 20 years of experience.',
   visit:'Open site', newTab:' (opens in a new tab)',
   adsWorkH:'Facebook ads I’ve made', adsWorkLead:'For every client I make several versions of the ad to see which one brings in more enquiries. Use the arrows to switch.',
+  adT0:'accounting in Liepāja', adP0:'A 15-second video ad: receipts and invoices fly into a laptop and come out sorted.', adAltV:'Aija Gofmane video ad: receipts and invoices fly into a laptop and come out sorted', adPlay:'Play or pause the video',
   adsL1:'Bona Ratio ads', adsL2:'SIA 111 ads', adsL3:'Domāšana kustībā ad', adPrev:'Previous ad', adNext:'Next ad',
   adAltB1:'Bona Ratio ad: professional accounting services in Tukums', adAltB3:'Bona Ratio ad: accounting you can trust', adAltB4:'Bona Ratio ad: accounting that works for you',
   adAltG1:'SIA 111 ad: accounting from €70 a month', adAltG2:'SIA 111 ad: accounting you can trust', adAltG3:'SIA 111 ad, dark version: professional accounting services', adAltG4:'SIA 111 ad, light version: professional accounting services',
@@ -1570,7 +1584,7 @@ const EN = {
   pv1:'This site is run by Pauls Jānis Dubults (ĀMM – Fast modern websites). Questions about your data: pjdubults@gmail.com.',
   pv2h:'What data I collect', pv2:'If you fill in a form: your name, email or phone, company name and your message. The calculator form also includes the estimate you chose.',
   pv3h:'Why', pv3:'To reply to you and prepare an offer or prototype. I don’t sell your data or pass it to others for advertising.',
-  pv4h:'Where it is stored', pv4:'You send form messages from your own email or WhatsApp, and they come to me. I keep them for as long as they are needed for our work together and delete them when you ask.',
+  pv4h:'Where it is stored', pv4:'You send form messages from your own email, and they arrive in mine. I keep them for as long as they are needed for our work together and delete them when you ask.',
   pv5h:'Cookies', pv5:'Google Analytics 4 and Meta Pixel only load if you allow them. They show how many people visit the site and whether the ads work. You can change your choice any time with “Cookie settings” at the bottom of the page.',
   pv6h:'Your rights', pv6:'You can ask to see, correct or delete your data by writing to the email above. You also have the right to complain to the Latvian Data State Inspectorate.',
   consentP:'This site can use Google Analytics and Meta Pixel cookies to see what works on the page and to measure ads. They only load with your permission.',
@@ -1587,8 +1601,19 @@ const MSG = {
        none:'No ads', camp:'2-week campaign', month:'Monthly plan', title:'Websites in Latvia from €300 with a free prototype | ĀMM' }
 };
 
+/* ---------- Video ad: plays while on screen, unless the visitor paused it or prefers reduced motion ---------- */
+document.querySelectorAll('.adco.video').forEach(card => {
+  const v = card.querySelector('video'), b = card.querySelector('.ad-play');
+  let hold = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  v.muted = true;
+  v.addEventListener('play', () => b.classList.add('on'));
+  v.addEventListener('pause', () => b.classList.remove('on'));
+  b.addEventListener('click', () => { hold = !v.paused; if (hold) v.pause(); else v.play().catch(() => {}); });
+  new IntersectionObserver(([e]) => { if (!e.isIntersecting) v.pause(); else if (!hold) v.play().catch(() => {}); }, { threshold: .4 }).observe(v);
+});
+
 /* ---------- Ad carousels (one per company) ---------- */
-document.querySelectorAll('.adco').forEach(card => {
+document.querySelectorAll('.adco:not(.video)').forEach(card => {
   const row = card.querySelector('.ad-slides');
   const slides = [...row.children];
   const n = slides.length;
