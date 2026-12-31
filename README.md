@@ -2,7 +2,7 @@
 
 Static one-page website. No build step: Vercel serves the files as they are.
 
-The site address is https://amm-website-five.vercel.app. If it moves to its own domain, replace that address in index.html, sitemap.xml, robots.txt and llms.txt. The canonical tags must always name the real address, otherwise Google leaves the site out.
+The site address is https://ammajaslapas.lv. The old address amm-website-five.vercel.app redirects there (vercel.json). If the domain changes, replace that address in index.html, sitemap.xml, robots.txt, llms.txt and vercel.json. The canonical tags must always name the real address, otherwise Google leaves the site out.
 
 The GA4 and Meta Pixel IDs in the CONFIG block at the bottom of index.html are still placeholders.
 

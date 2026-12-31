@@ -12,5 +12,5 @@
 - Works remotely with clients across Latvia; based in Rīga, Latvia. Phone: +45 69 70 24 27.
 
 ## Pages
-- [Home, services, prices, calculator, FAQ, contact](https://amm-website-five.vercel.app/)
-- [Pricing as plain text](https://amm-website-five.vercel.app/pricing.md)
+- [Home, services, prices, calculator, FAQ, contact](https://ammajaslapas.lv/)
+- [Pricing as plain text](https://ammajaslapas.lv/pricing.md)
